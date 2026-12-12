@@ -193,7 +193,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.4.0-ios</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.5.0-ios</span></div>
         </div>
     </div>
 
@@ -224,9 +224,16 @@
         let parsedNotes = [], songDuration = 0, startTime = 0, score = 0, combo = 0, maxCombo = 0, totalNotesCount = 0, notesHitCount = 0;
         let currentSongName = "jingle-bells", currentDetectedNote = null, playbackSpeed = 1.0, pitchHistory = [];
 
+        function safeGet(key, fallback) {
+            try { return localStorage.getItem(key) || fallback; } catch(e) { return fallback; }
+        }
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, val); } catch(e) {}
+        }
+
         // Saved Range (Default D4 (62) to A6 (93))
-        let userMinMidi = parseInt(localStorage.getItem('whistlehero_range_min') || '62');
-        let userMaxMidi = parseInt(localStorage.getItem('whistlehero_range_max') || '93');
+        let userMinMidi = parseInt(safeGet('whistlehero_range_min', '62'));
+        let userMaxMidi = parseInt(safeGet('whistlehero_range_max', '93'));
         let minFoundMidi = 999, maxFoundMidi = -999;
 
         function updateFooterRange() {
@@ -359,10 +366,10 @@
         function noteFromPitch(f) { return Math.round(12 * (Math.log(f / 440) / Math.log(2)) + 69); }
         function getCentsOffset(f, m) { return Math.floor(1200 * Math.log2(f / (440 * Math.pow(2, (m - 69) / 12)))); }
 
-        function loadHighScore(key) { highScoreDisplay.innerText = localStorage.getItem('whistlehero_highscore_' + key) || '0'; }
+        function loadHighScore(key) { highScoreDisplay.innerText = safeGet('whistlehero_highscore_' + key, '0'); }
         function saveHighScore(key, score) {
-            const best = parseInt(localStorage.getItem('whistlehero_highscore_' + key) || '0');
-            if (score > best) { localStorage.setItem('whistlehero_highscore_' + key, score); highScoreDisplay.innerText = score; }
+            const best = parseInt(safeGet('whistlehero_highscore_' + key, '0'));
+            if (score > best) { safeSet('whistlehero_highscore_' + key, score); highScoreDisplay.innerText = score; }
         }
 
         function selectBuiltInSong(key) {
@@ -620,8 +627,8 @@
             if (minFoundMidi !== 999 && maxFoundMidi !== -999) {
                 userMinMidi = minFoundMidi;
                 userMaxMidi = maxFoundMidi;
-                localStorage.setItem('whistlehero_range_min', userMinMidi);
-                localStorage.setItem('whistlehero_range_max', userMaxMidi);
+                safeSet('whistlehero_range_min', userMinMidi);
+                safeSet('whistlehero_range_max', userMaxMidi);
                 updateFooterRange();
                 alert(`Saved new range: ${getNoteName(userMinMidi)} - ${getNoteName(userMaxMidi)}!`);
             } else {
