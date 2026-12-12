@@ -193,7 +193,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.2.0-ios</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.3.0-ios</span></div>
         </div>
     </div>
 
@@ -487,7 +487,8 @@
         }
 
         function setupTab(tabEl, containerEl) {
-            tabEl.addEventListener('click', () => {
+            if (!tabEl || !containerEl) return;
+            tabEl.addEventListener('click', (e) => {
                 hideAllContainers();
                 tabEl.className = "px-2.5 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow cursor-pointer";
                 containerEl.classList.remove('hidden');
