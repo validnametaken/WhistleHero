@@ -193,7 +193,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.0</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.1</span></div>
         </div>
     </div>
 
@@ -217,7 +217,23 @@
     </div>
 
     <script>
-        let audioContext = null, analyser = null, mediaStream = null;
+        // Global Audio Context & Tone.js Autoplay Unlock on First User Gesture
+        let audioUnlocked = false;
+        async function unlockAudio() {
+            if (audioUnlocked) return;
+            try {
+                if (window.Tone && Tone.start) {
+                    await Tone.start();
+                }
+                if (audioContext && audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
+                audioUnlocked = true;
+            } catch (e) {}
+        }
+        ['click', 'touchstart', 'keydown'].forEach(evt => {
+            window.addEventListener(evt, unlockAudio, { once: true, passive: true });
+        });
         let isPlaying = false, isTunerActive = false, isDrillActive = false, isBreathActive = false, isRangeActive = false;
         let animationId = null, synth = null, guideSynth = null;
 
