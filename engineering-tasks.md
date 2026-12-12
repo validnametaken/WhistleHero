@@ -17,8 +17,6 @@
 - [x] **TSK-006**: Create built-in song catalog and sample test files (`jingle-bells.mid`).
 - [x] **TSK-007**: Implement drag-and-drop custom MIDI file importer.
 
-### Phase 6: Advanced Training & Pedagogy Exercises (v3)
-- [x] **TSK-013**: Target Bullseye Pitch Acuity drills for interval jump accuracy.
-- [x] **TSK-014**: Breath Stability & Long Tone sustainer timer with wobble detection.
-- [x] **TSK-015**: Call & Response "Whistle Echo" ear training module.
-- [x] **TSK-016**: Tempo Ramp-Up Staircase training mode.
+### Phase 7: Mobile Compatibility & Debugging
+- [x] **TSK-017**: Whistler Range Finder & Vocal Range persistence (`localStorage`).
+- [ ] **TSK-018**: Fix iOS Safari tab navigation mode switching (Failed attempts 1-4: touchend handlers, container layout, safe localStorage wrappers, removing preventDefault; investigating mobile event delegation and view container visibility toggle).
