@@ -149,9 +149,10 @@
                 </div>
                 <div id="rangeStatus" class="text-sm font-semibold text-slate-300">Click Start Range Finder and whistle freely</div>
             </div>
-            <div class="flex gap-3">
+            <div class="flex gap-3 flex-wrap">
                 <button id="rangeToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Range Finder</button>
                 <button id="rangeSaveBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Save to Profile</button>
+                <button id="rangeResetBtn" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-4 py-2.5 rounded-lg transition shadow">Reset Default</button>
             </div>
         </div>
 
@@ -193,7 +194,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.2</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.3</span></div>
         </div>
     </div>
 
@@ -362,6 +363,7 @@
         const rangeStatus = document.getElementById('rangeStatus');
         const rangeToggleBtn = document.getElementById('rangeToggleBtn');
         const rangeSaveBtn = document.getElementById('rangeSaveBtn');
+        const rangeResetBtn = document.getElementById('rangeResetBtn');
 
         const breathTimer = document.getElementById('breathTimer');
         const breathFeedback = document.getElementById('breathFeedback');
@@ -647,6 +649,19 @@
             } else {
                 alert("Please run Range Finder first to detect your range.");
             }
+        });
+
+        rangeResetBtn.addEventListener('click', () => {
+            userMinMidi = 62; // D4
+            userMaxMidi = 93; // A6
+            safeSet('whistlehero_range_min', userMinMidi);
+            safeSet('whistlehero_range_max', userMaxMidi);
+            minFoundMidi = 999;
+            maxFoundMidi = -999;
+            lowestNoteDisplay.innerText = "--";
+            highestNoteDisplay.innerText = "--";
+            updateFooterRange();
+            alert("Reset range to default: D4 - A6");
         });
 
         // Drills & Range Warning
