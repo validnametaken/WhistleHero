@@ -193,7 +193,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.7.0-ios</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.8.0-ios</span></div>
         </div>
     </div>
 
@@ -470,6 +470,16 @@
             rangeToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
 
+        const allContainers = [
+            { tab: tabGame, views: [gameControlsPanel, gameViewContainer] },
+            { tab: tabTuner, views: [tunerContainer] },
+            { tab: tabDrills, views: [drillsContainer] },
+            { tab: tabRange, views: [rangeContainer] },
+            { tab: tabBreath, views: [breathContainer] },
+            { tab: tabEcho, views: [echoContainer] },
+            { tab: tabStaircase, views: [staircaseContainer] }
+        ];
+
         function hideAllContainers() {
             try {
                 if (isPlaying) stopGame();
@@ -479,41 +489,30 @@
                 if (isRangeActive) stopRange();
             } catch (e) { console.error(e); }
 
-            gameControlsPanel.classList.add('hidden');
-            gameViewContainer.classList.add('hidden');
-            tunerContainer.classList.add('hidden');
-            drillsContainer.classList.add('hidden');
-            rangeContainer.classList.add('hidden');
-            breathContainer.classList.add('hidden');
-            echoContainer.classList.add('hidden');
-            staircaseContainer.classList.add('hidden');
-
-            [tabGame, tabTuner, tabDrills, tabRange, tabBreath, tabEcho, tabStaircase].forEach(t => {
-                t.className = "px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition";
+            allContainers.forEach(item => {
+                item.tab.className = "px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer";
+                item.views.forEach(v => {
+                    v.classList.add('hidden');
+                    v.style.display = 'none';
+                });
             });
         }
 
-        function setupTab(tabEl, containerEl) {
-            if (!tabEl || !containerEl) return;
+        function setupTab(item) {
+            if (!item.tab) return;
             const activate = (e) => {
                 hideAllContainers();
-                tabEl.className = "px-2.5 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow cursor-pointer";
-                containerEl.classList.remove('hidden');
-                if (containerEl === gameViewContainer) {
-                    gameControlsPanel.classList.remove('hidden');
-                }
+                item.tab.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow cursor-pointer";
+                item.views.forEach(v => {
+                    v.classList.remove('hidden');
+                    v.style.display = (v === gameControlsPanel) ? 'grid' : 'flex';
+                });
             };
-            tabEl.addEventListener('touchstart', activate, { passive: true });
-            tabEl.addEventListener('click', activate);
+            item.tab.addEventListener('touchstart', activate, { passive: true });
+            item.tab.addEventListener('click', activate);
         }
 
-        setupTab(tabGame, gameViewContainer);
-        setupTab(tabTuner, tunerContainer);
-        setupTab(tabDrills, drillsContainer);
-        setupTab(tabRange, rangeContainer);
-        setupTab(tabBreath, breathContainer);
-        setupTab(tabEcho, echoContainer);
-        setupTab(tabStaircase, staircaseContainer);
+        allContainers.forEach(setupTab);
 
         tempoSlider.addEventListener('input', (e) => {
             playbackSpeed = e.target.value / 100;
