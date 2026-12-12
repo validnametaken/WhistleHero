@@ -23,6 +23,7 @@
                     <button id="tabGame" class="px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow">Rhythm Game</button>
                     <button id="tabTuner" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">Warm-Up</button>
                     <button id="tabDrills" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🎯 Acuity</button>
+                    <button id="tabRange" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">📊 Range Finder</button>
                     <button id="tabBreath" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🌬️ Breath</button>
                     <button id="tabEcho" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">👂 Echo</button>
                     <button id="tabStaircase" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">📈 Staircase</button>
@@ -101,7 +102,7 @@
             <button id="tunerToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Tuner</button>
         </div>
 
-        <!-- Training Mode 1 -->
+        <!-- Training Mode 1: Acuity -->
         <div id="drillsContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">🎯 Target Bullseye Pitch Acuity</h2>
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
@@ -127,7 +128,27 @@
             <button id="drillToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Acuity Drill</button>
         </div>
 
-        <!-- Training Mode 2 -->
+        <!-- NEW Training Mode: Range Finder Game -->
+        <div id="rangeContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
+            <h2 class="text-xl font-bold text-cyan-400">📊 Whistler Range Finder</h2>
+            <p class="text-slate-400 text-sm text-center max-w-md">Find your lowest and highest comfortable whistling notes! Whistle your absolute lowest note, then your highest note.</p>
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
+                <div class="grid grid-cols-2 gap-4 w-full">
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400">Lowest Note</div>
+                        <div id="lowestNoteDisplay" class="text-2xl font-bold text-cyan-400">--</div>
+                    </div>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
+                        <div class="text-xs text-slate-400">Highest Note</div>
+                        <div id="highestNoteDisplay" class="text-2xl font-bold text-emerald-400">--</div>
+                    </div>
+                </div>
+                <div id="rangeStatus" class="text-sm font-semibold text-slate-300">Click Start Range Finder and whistle freely</div>
+            </div>
+            <button id="rangeToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Range Finder</button>
+        </div>
+
+        <!-- Training Mode 2: Breath -->
         <div id="breathContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">🌬️ Breath Stability & Long Tone</h2>
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
@@ -138,7 +159,7 @@
             <button id="breathToggleBtn" class="bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Breath Test</button>
         </div>
 
-        <!-- Training Mode 3 -->
+        <!-- Training Mode 3: Echo -->
         <div id="echoContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">👂 Call & Response "Whistle Echo"</h2>
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
@@ -149,7 +170,7 @@
             <button id="echoPlayBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Play Melody & Echo</button>
         </div>
 
-        <!-- Training Mode 4 -->
+        <!-- Training Mode 4: Staircase -->
         <div id="staircaseContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">📈 Tempo Ramp-Up "Staircase"</h2>
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
@@ -182,34 +203,19 @@
                     <div id="modalAccuracy" class="text-xl font-bold text-cyan-400">0%</div>
                 </div>
             </div>
-            <button id="modalCloseBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2.5 rounded-xl transition shadow">Play Again</button>
+            <button id="modalCloseBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2.5 rounded-lg transition shadow">Play Again</button>
         </div>
     </div>
 
     <script>
-        let audioContext = null;
-        let analyser = null;
-        let mediaStream = null;
-        let isPlaying = false;
-        let isTunerActive = false;
-        let isDrillActive = false;
-        let isBreathActive = false;
-        let animationId = null;
-        let synth = null;
-        let guideSynth = null;
+        let audioContext = null, analyser = null, mediaStream = null;
+        let isPlaying = false, isTunerActive = false, isDrillActive = false, isBreathActive = false, isRangeActive = false;
+        let animationId = null, synth = null, guideSynth = null;
 
-        let parsedNotes = [];
-        let songDuration = 0;
-        let startTime = 0;
-        let score = 0;
-        let combo = 0;
-        let maxCombo = 0;
-        let totalNotesCount = 0;
-        let notesHitCount = 0;
-        let currentSongName = "jingle-bells";
-        let currentDetectedNote = null;
-        let playbackSpeed = 1.0;
-        let pitchHistory = [];
+        let parsedNotes = [], songDuration = 0, startTime = 0, score = 0, combo = 0, maxCombo = 0, totalNotesCount = 0, notesHitCount = 0;
+        let currentSongName = "jingle-bells", currentDetectedNote = null, playbackSpeed = 1.0, pitchHistory = [];
+
+        let minFoundMidi = 999, maxFoundMidi = -999;
 
         const builtInSongs = {
             "jingle-bells": {
@@ -276,6 +282,7 @@
         const tabGame = document.getElementById('tabGame');
         const tabTuner = document.getElementById('tabTuner');
         const tabDrills = document.getElementById('tabDrills');
+        const tabRange = document.getElementById('tabRange');
         const tabBreath = document.getElementById('tabBreath');
         const tabEcho = document.getElementById('tabEcho');
         const tabStaircase = document.getElementById('tabStaircase');
@@ -284,6 +291,7 @@
         const gameViewContainer = document.getElementById('gameViewContainer');
         const tunerContainer = document.getElementById('tunerContainer');
         const drillsContainer = document.getElementById('drillsContainer');
+        const rangeContainer = document.getElementById('rangeContainer');
         const breathContainer = document.getElementById('breathContainer');
         const echoContainer = document.getElementById('echoContainer');
         const staircaseContainer = document.getElementById('staircaseContainer');
@@ -299,6 +307,11 @@
         const drillProgressBar = document.getElementById('drillProgressBar');
         const drillToggleBtn = document.getElementById('drillToggleBtn');
         const drillNoteSelect = document.getElementById('drillNoteSelect');
+
+        const lowestNoteDisplay = document.getElementById('lowestNoteDisplay');
+        const highestNoteDisplay = document.getElementById('highestNoteDisplay');
+        const rangeStatus = document.getElementById('rangeStatus');
+        const rangeToggleBtn = document.getElementById('rangeToggleBtn');
 
         const breathTimer = document.getElementById('breathTimer');
         const breathFeedback = document.getElementById('breathFeedback');
@@ -324,15 +337,10 @@
         function noteFromPitch(f) { return Math.round(12 * (Math.log(f / 440) / Math.log(2)) + 69); }
         function getCentsOffset(f, m) { return Math.floor(1200 * Math.log2(f / (440 * Math.pow(2, (m - 69) / 12)))); }
 
-        function loadHighScore(key) {
-            highScoreDisplay.innerText = localStorage.getItem('whistlehero_highscore_' + key) || '0';
-        }
+        function loadHighScore(key) { highScoreDisplay.innerText = localStorage.getItem('whistlehero_highscore_' + key) || '0'; }
         function saveHighScore(key, score) {
             const best = parseInt(localStorage.getItem('whistlehero_highscore_' + key) || '0');
-            if (score > best) {
-                localStorage.setItem('whistlehero_highscore_' + key, score);
-                highScoreDisplay.innerText = score;
-            }
+            if (score > best) { localStorage.setItem('whistlehero_highscore_' + key, score); highScoreDisplay.innerText = score; }
         }
 
         function selectBuiltInSong(key) {
@@ -362,16 +370,18 @@
             if (isTunerActive) stopTuner();
             if (isDrillActive) stopDrill();
             if (isBreathActive) stopBreath();
+            if (isRangeActive) stopRange();
 
             gameControlsPanel.classList.add('hidden');
             gameViewContainer.classList.add('hidden');
             tunerContainer.classList.add('hidden');
             drillsContainer.classList.add('hidden');
+            rangeContainer.classList.add('hidden');
             breathContainer.classList.add('hidden');
             echoContainer.classList.add('hidden');
             staircaseContainer.classList.add('hidden');
 
-            [tabGame, tabTuner, tabDrills, tabBreath, tabEcho, tabStaircase].forEach(t => {
+            [tabGame, tabTuner, tabDrills, tabRange, tabBreath, tabEcho, tabStaircase].forEach(t => {
                 t.className = "px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition";
             });
         }
@@ -379,6 +389,7 @@
         tabGame.addEventListener('click', () => { hideAllContainers(); tabGame.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; gameControlsPanel.classList.remove('hidden'); gameViewContainer.classList.remove('hidden'); });
         tabTuner.addEventListener('click', () => { hideAllContainers(); tabTuner.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; tunerContainer.classList.remove('hidden'); });
         tabDrills.addEventListener('click', () => { hideAllContainers(); tabDrills.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; drillsContainer.classList.remove('hidden'); });
+        tabRange.addEventListener('click', () => { hideAllContainers(); tabRange.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; rangeContainer.classList.remove('hidden'); });
         tabBreath.addEventListener('click', () => { hideAllContainers(); tabBreath.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; breathContainer.classList.remove('hidden'); });
         tabEcho.addEventListener('click', () => { hideAllContainers(); tabEcho.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; echoContainer.classList.remove('hidden'); });
         tabStaircase.addEventListener('click', () => { hideAllContainers(); tabStaircase.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; staircaseContainer.classList.remove('hidden'); });
@@ -409,17 +420,60 @@
             return sampleRate / T0;
         }
 
+        // Range Finder Game
+        function updateRangeLoop() {
+            if (!analyser || !audioContext) return;
+            const buffer = new Float32Array(2048);
+            analyser.getFloatTimeDomainData(buffer);
+            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+            if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                const midi = noteFromPitch(rawPitch);
+                if (midi < minFoundMidi) minFoundMidi = midi;
+                if (midi > maxFoundMidi) maxFoundMidi = midi;
+
+                lowestNoteDisplay.innerText = getNoteName(minFoundMidi) + ` (${minFoundMidi})`;
+                highestNoteDisplay.innerText = getNoteName(maxFoundMidi) + ` (${maxFoundMidi})`;
+                rangeStatus.innerText = `Detected current pitch: ${rawPitch.toFixed(1)} Hz (${getNoteName(midi)}) 🎯`;
+                rangeStatus.className = "text-sm font-semibold text-emerald-400";
+            }
+            if (isRangeActive) requestAnimationFrame(updateRangeLoop);
+        }
+
+        async function startRangeFinder() {
+            await Tone.start();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') await audioContext.resume();
+                analyser = audioContext.createAnalyser();
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+
+                isRangeActive = true;
+                minFoundMidi = 999; maxFoundMidi = -999;
+                lowestNoteDisplay.innerText = "--"; highestNoteDisplay.innerText = "--";
+                rangeToggleBtn.innerText = "Stop Range Finder";
+                rangeToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                requestAnimationFrame(updateRangeLoop);
+            } catch (err) { alert("Mic required: " + err.message); }
+        }
+
+        function stopRange() {
+            isRangeActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext) audioContext.close();
+            rangeToggleBtn.innerText = "Start Range Finder";
+            rangeToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+
+        rangeToggleBtn.addEventListener('click', () => { if (!isRangeActive) startRangeFinder(); else stopRange(); });
+
         // Drills
         let drillTargetMidi = 60, drillHoldProgress = 0;
         const targetNotesPool = [53, 55, 57, 58, 60, 62, 64, 65, 67];
 
         drillNoteSelect.addEventListener('change', (e) => {
             const val = e.target.value;
-            if (val === 'random') {
-                drillTargetMidi = targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)];
-            } else {
-                drillTargetMidi = parseInt(val);
-            }
+            drillTargetMidi = val === 'random' ? targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)] : parseInt(val);
             drillTargetNote.innerText = getNoteName(drillTargetMidi);
             if (synth && isDrillActive) synth.triggerAttackRelease(getNoteName(drillTargetMidi), 0.3);
         });
@@ -444,9 +498,6 @@
                     drillStatus.innerText = "📉 Whistle LOWER ⬇️ (" + getNoteName(detectedMidi) + " is too high)";
                     drillStatus.className = "text-sm font-semibold text-amber-300";
                 }
-            } else {
-                drillStatus.innerText = "Listening for " + getNoteName(drillTargetMidi) + "...";
-                drillStatus.className = "text-sm font-semibold text-slate-400";
             }
             drillProgressBar.style.width = drillHoldProgress + '%';
             if (drillHoldProgress >= 100) {
@@ -483,7 +534,6 @@
             drillToggleBtn.innerText = "Start Acuity Drill";
             drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
-
         drillToggleBtn.addEventListener('click', () => { if (!isDrillActive) startDrill(); else stopDrill(); });
 
         // Breath
@@ -528,7 +578,6 @@
             breathToggleBtn.innerText = "Start Breath Test";
             breathToggleBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
-
         breathToggleBtn.addEventListener('click', () => { if (!isBreathActive) startBreath(); else stopBreath(); });
 
         // Echo & Staircase
