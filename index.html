@@ -21,13 +21,13 @@
             
             <div class="flex items-center gap-2 overflow-x-auto max-w-full">
                 <div class="flex bg-slate-800 p-1 rounded-xl border border-slate-700 text-xs">
-                    <button id="tabGame" class="px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow">Rhythm Game</button>
-                    <button id="tabTuner" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">Warm-Up</button>
-                    <button id="tabDrills" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🎯 Acuity</button>
-                    <button id="tabRange" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">📊 Range Finder</button>
-                    <button id="tabBreath" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">🌬️ Breath</button>
-                    <button id="tabEcho" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">👂 Echo</button>
-                    <button id="tabStaircase" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition">📈 Staircase</button>
+                    <button id="tabGame" class="px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow cursor-pointer touch-manipulation">Rhythm Game</button>
+                    <button id="tabTuner" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">Warm-Up</button>
+                    <button id="tabDrills" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">🎯 Acuity</button>
+                    <button id="tabRange" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">📊 Range Finder</button>
+                    <button id="tabBreath" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">🌬️ Breath</button>
+                    <button id="tabEcho" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">👂 Echo</button>
+                    <button id="tabStaircase" class="px-3 py-1.5 rounded-lg font-medium text-slate-400 hover:text-white transition cursor-pointer touch-manipulation">📈 Staircase</button>
                 </div>
             </div>
 
@@ -485,13 +485,27 @@
             });
         }
 
-        tabGame.addEventListener('click', () => { hideAllContainers(); tabGame.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; gameControlsPanel.classList.remove('hidden'); gameViewContainer.classList.remove('hidden'); });
-        tabTuner.addEventListener('click', () => { hideAllContainers(); tabTuner.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; tunerContainer.classList.remove('hidden'); });
-        tabDrills.addEventListener('click', () => { hideAllContainers(); tabDrills.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; drillsContainer.classList.remove('hidden'); });
-        tabRange.addEventListener('click', () => { hideAllContainers(); tabRange.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; rangeContainer.classList.remove('hidden'); });
-        tabBreath.addEventListener('click', () => { hideAllContainers(); tabBreath.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; breathContainer.classList.remove('hidden'); });
-        tabEcho.addEventListener('click', () => { hideAllContainers(); tabEcho.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; echoContainer.classList.remove('hidden'); });
-        tabStaircase.addEventListener('click', () => { hideAllContainers(); tabStaircase.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; staircaseContainer.classList.remove('hidden'); });
+        function setupTab(tabEl, containerEl) {
+            const activate = (e) => {
+                if (e.cancelable) e.preventDefault();
+                hideAllContainers();
+                tabEl.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow cursor-pointer touch-manipulation";
+                containerEl.classList.remove('hidden');
+                if (containerEl === gameViewContainer) {
+                    gameControlsPanel.classList.remove('hidden');
+                }
+            };
+            tabEl.addEventListener('click', activate);
+            tabEl.addEventListener('touchend', activate, { passive: false });
+        }
+
+        setupTab(tabGame, gameViewContainer);
+        setupTab(tabTuner, tunerContainer);
+        setupTab(tabDrills, drillsContainer);
+        setupTab(tabRange, rangeContainer);
+        setupTab(tabBreath, breathContainer);
+        setupTab(tabEcho, echoContainer);
+        setupTab(tabStaircase, staircaseContainer);
 
         tempoSlider.addEventListener('input', (e) => {
             playbackSpeed = e.target.value / 100;
