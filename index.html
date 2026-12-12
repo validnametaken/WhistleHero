@@ -110,17 +110,6 @@
                 <div class="text-xs text-slate-400">Select Target Note to Practice:</div>
                 <select id="drillNoteSelect" class="bg-slate-800 border border-slate-700 text-cyan-300 text-sm font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:border-cyan-500 mb-1">
                     <option value="random">🎲 Random (Comfortable Range)</option>
-                    <option value="53">F3 (174.6 Hz)</option>
-                    <option value="55">G3 (196.0 Hz)</option>
-                    <option value="57">A3 (220.0 Hz)</option>
-                    <option value="58">Bb3 (233.1 Hz)</option>
-                    <option value="60" selected>C4 (261.6 Hz - Middle C)</option>
-                    <option value="62">D4 (293.7 Hz)</option>
-                    <option value="64">E4 (329.6 Hz)</option>
-                    <option value="65">F4 (349.2 Hz)</option>
-                    <option value="67">G4 (392.0 Hz)</option>
-                    <option value="72">C5 (523.3 Hz)</option>
-                    <option value="79">G5 (784.0 Hz)</option>
                 </select>
                 <div id="drillRangeWarning" class="text-xs text-amber-400 font-semibold h-4"></div>
                 <div id="drillTargetNote" class="text-5xl font-black text-emerald-400">C4</div>
@@ -194,7 +183,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.3</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.4</span></div>
         </div>
     </div>
 
@@ -645,6 +634,7 @@
                 safeSet('whistlehero_range_min', userMinMidi);
                 safeSet('whistlehero_range_max', userMaxMidi);
                 updateFooterRange();
+                updateDrillOptions();
                 alert(`Saved new range: ${getNoteName(userMinMidi)} - ${getNoteName(userMaxMidi)}!`);
             } else {
                 alert("Please run Range Finder first to detect your range.");
@@ -661,18 +651,36 @@
             lowestNoteDisplay.innerText = "--";
             highestNoteDisplay.innerText = "--";
             updateFooterRange();
+            updateDrillOptions();
             alert("Reset range to default: D4 - A6");
         });
 
         // Drills & Range Warning
         let drillTargetMidi = 60, drillHoldProgress = 0;
-        const targetNotesPool = [53, 55, 57, 58, 60, 62, 64, 65, 67, 72];
+        let targetNotesPool = [];
+
+        function updateDrillOptions() {
+            drillNoteSelect.innerHTML = '<option value="random">🎲 Random (Comfortable Range)</option>';
+            targetNotesPool = [];
+            for (let m = userMinMidi; m <= userMaxMidi; m++) {
+                targetNotesPool.push(m);
+                const opt = document.createElement('option');
+                opt.value = m;
+                opt.innerText = getNoteName(m) + ` (${m})`;
+                drillNoteSelect.appendChild(opt);
+            }
+            if (targetNotesPool.length === 0) targetNotesPool.push(userMinMidi);
+            drillTargetMidi = targetNotesPool[Math.floor(targetNotesPool.length / 2)];
+            drillTargetNote.innerText = getNoteName(drillTargetMidi);
+            checkDrillRange();
+        }
+        updateDrillOptions();
 
         function checkDrillRange() {
             if (drillTargetMidi < userMinMidi || drillTargetMidi > userMaxMidi) {
                 drillRangeWarning.innerText = `⚠️ Note ${getNoteName(drillTargetMidi)} is outside your saved range (${getNoteName(userMinMidi)}-${getNoteName(userMaxMidi)})`;
             } else {
-                drillRangeWarning.innerText = `✨ Within your comfortable vocal range`;
+                drillRangeWarning.innerText = `✨ Within your comfortable vocal range (${getNoteName(userMinMidi)} - ${getNoteName(userMaxMidi)})`;
             }
         }
 
