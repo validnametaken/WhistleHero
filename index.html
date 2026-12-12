@@ -415,12 +415,60 @@
             }
         });
 
+        // Safe Stop Helpers
+        function stopGame() {
+            isPlaying = false;
+            if (animationId) cancelAnimationFrame(animationId);
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext && audioContext.state !== 'closed') { try { audioContext.close(); } catch(e){} audioContext = null; }
+            if (synth) { synth.dispose(); synth = null; }
+            if (guideSynth) { guideSynth.dispose(); guideSynth = null; }
+
+            startBtn.innerText = "Start Game";
+            startBtn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2.5 rounded-lg transition shadow";
+            gameOverlay.classList.remove('hidden');
+        }
+
+        function stopTuner() {
+            isTunerActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext && audioContext.state !== 'closed') { try { audioContext.close(); } catch(e){} audioContext = null; }
+            tunerToggleBtn.innerText = "Start Tuner";
+            tunerToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+
+        function stopDrill() {
+            isDrillActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext && audioContext.state !== 'closed') { try { audioContext.close(); } catch(e){} audioContext = null; }
+            drillToggleBtn.innerText = "Start Acuity Drill";
+            drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+
+        function stopBreath() {
+            isBreathActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext && audioContext.state !== 'closed') { try { audioContext.close(); } catch(e){} audioContext = null; }
+            breathToggleBtn.innerText = "Start Breath Test";
+            breathToggleBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+
+        function stopRange() {
+            isRangeActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext && audioContext.state !== 'closed') { try { audioContext.close(); } catch(e){} audioContext = null; }
+            rangeToggleBtn.innerText = "Start Range Finder";
+            rangeToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+
         function hideAllContainers() {
-            if (isPlaying) stopGame();
-            if (isTunerActive) stopTuner();
-            if (isDrillActive) stopDrill();
-            if (isBreathActive) stopBreath();
-            if (isRangeActive) stopRange();
+            try {
+                if (isPlaying) stopGame();
+                if (isTunerActive) stopTuner();
+                if (isDrillActive) stopDrill();
+                if (isBreathActive) stopBreath();
+                if (isRangeActive) stopRange();
+            } catch (e) { console.error(e); }
 
             gameControlsPanel.classList.add('hidden');
             gameViewContainer.classList.add('hidden');
@@ -509,13 +557,6 @@
             } catch (err) { alert("Mic required: " + err.message); }
         }
 
-        function stopTuner() {
-            isTunerActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            tunerToggleBtn.innerText = "Start Tuner";
-            tunerToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-        }
         tunerToggleBtn.addEventListener('click', () => { if (!isTunerActive) startTuner(); else stopTuner(); });
 
         // Range Finder Game
@@ -553,14 +594,6 @@
                 rangeToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
                 requestAnimationFrame(updateRangeLoop);
             } catch (err) { alert("Mic required: " + err.message); }
-        }
-
-        function stopRange() {
-            isRangeActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            rangeToggleBtn.innerText = "Start Range Finder";
-            rangeToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
 
         rangeToggleBtn.addEventListener('click', () => { if (!isRangeActive) startRangeFinder(); else stopRange(); });
@@ -649,13 +682,6 @@
             } catch (err) { alert("Mic required: " + err.message); }
         }
 
-        function stopDrill() {
-            isDrillActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            drillToggleBtn.innerText = "Start Acuity Drill";
-            drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-        }
         drillToggleBtn.addEventListener('click', () => { if (!isDrillActive) startDrill(); else stopDrill(); });
 
         // Rhythm Game Engine
@@ -687,19 +713,6 @@
             } catch (err) {
                 alert("Microphone permission required: " + err.message);
             }
-        }
-
-        function stopGame() {
-            isPlaying = false;
-            if (animationId) cancelAnimationFrame(animationId);
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            if (synth) { synth.dispose(); synth = null; }
-            if (guideSynth) { guideSynth.dispose(); guideSynth = null; }
-
-            startBtn.innerText = "Start Game";
-            startBtn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2.5 rounded-lg transition shadow";
-            gameOverlay.classList.remove('hidden');
         }
 
         startBtn.addEventListener('click', () => { if (!isPlaying) startGame(); else stopGame(); });
@@ -855,13 +868,6 @@
             } catch (err) { alert("Mic required: " + err.message); }
         }
 
-        function stopBreath() {
-            isBreathActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            breathToggleBtn.innerText = "Start Breath Test";
-            breathToggleBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-        }
         breathToggleBtn.addEventListener('click', () => { if (!isBreathActive) startBreath(); else stopBreath(); });
 
         // Echo & Staircase
