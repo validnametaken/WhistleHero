@@ -589,13 +589,23 @@
             analyser.getFloatTimeDomainData(buffer);
             const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
             if (rawPitch !== -1 && !isNaN(rawPitch)) {
-                if (noteFromPitch(rawPitch) === drillTargetMidi) {
+                const detectedMidi = noteFromPitch(rawPitch);
+                if (detectedMidi === drillTargetMidi) {
                     drillHoldProgress += 2.5;
-                    drillStatus.innerText = "Locked in! " + Math.min(100, Math.round(drillHoldProgress)) + "%";
+                    drillStatus.innerText = "🎯 Spot On! Hold steady... " + Math.min(100, Math.round(drillHoldProgress)) + "%";
+                    drillStatus.className = "text-sm font-semibold text-emerald-400";
+                } else if (detectedMidi < drillTargetMidi) {
+                    drillHoldProgress = Math.max(0, drillHoldProgress - 1.5);
+                    drillStatus.innerText = "📈 Whistle HIGHER ⬆️ (" + getNoteName(detectedMidi) + " is too low)";
+                    drillStatus.className = "text-sm font-semibold text-cyan-300";
                 } else {
                     drillHoldProgress = Math.max(0, drillHoldProgress - 1.5);
-                    drillStatus.innerText = `Target: ${getNoteName(drillTargetMidi)}`;
+                    drillStatus.innerText = "📉 Whistle LOWER ⬇️ (" + getNoteName(detectedMidi) + " is too high)";
+                    drillStatus.className = "text-sm font-semibold text-amber-300";
                 }
+            } else {
+                drillStatus.innerText = "Listening for " + getNoteName(drillTargetMidi) + "...";
+                drillStatus.className = "text-sm font-semibold text-slate-400";
             }
             drillProgressBar.style.width = drillHoldProgress + '%';
             if (drillHoldProgress >= 100) {
