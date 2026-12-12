@@ -183,7 +183,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.4</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.5</span></div>
         </div>
     </div>
 
@@ -932,17 +932,91 @@
         breathToggleBtn.addEventListener('click', () => { if (!isBreathActive) startBreath(); else stopBreath(); });
 
         // Echo & Staircase
+        let isEchoRecording = false;
+
         echoPlayBtn.addEventListener('click', async () => {
+            if (isEchoRecording) return;
             await Tone.start();
-            synth = new Tone.Synth().toDestination();
-            const melody = ["C4", "E4", "G4", "C5"];
-            echoPhaseText.innerText = "🔊 Listen to Melody...";
-            echoSequenceDisplay.innerText = melody.join("  ");
-            for (let i = 0; i < melody.length; i++) {
-                await new Promise(r => setTimeout(r, 600));
-                synth.triggerAttackRelease(melody[i], 0.4);
+            if (!synth) synth = new Tone.Synth().toDestination();
+
+            const targetMelodyMidi = [];
+            const targetMelodyNames = [];
+            for (let i = 0; i < 4; i++) {
+                const randMidi = Math.floor(Math.random() * (userMaxMidi - userMinMidi + 1)) + userMinMidi;
+                targetMelodyMidi.push(randMidi);
+                targetMelodyNames.push(getNoteName(randMidi));
             }
-            echoPhaseText.innerText = "🎤 Your Turn!";
+
+            echoPlayBtn.disabled = true;
+            echoPlayBtn.className = "bg-slate-700 text-slate-400 font-medium px-6 py-2.5 rounded-lg cursor-not-allowed";
+            echoPhaseText.innerText = "🔊 Listen to Melody...";
+            echoSequenceDisplay.innerText = targetMelodyNames.join("  ");
+            echoResultText.innerText = "Memorize the 4 notes in your range (" + getNoteName(userMinMidi) + " - " + getNoteName(userMaxMidi) + ")";
+
+            for (let i = 0; i < targetMelodyNames.length; i++) {
+                await new Promise(r => setTimeout(r, 600));
+                synth.triggerAttackRelease(targetMelodyNames[i], 0.4);
+            }
+
+            echoPhaseText.innerText = "🎤 YOUR TURN! Whistle back now...";
+            echoResultText.innerText = "Recording your whistle (5 seconds)...";
+            echoSequenceDisplay.innerText = "🎤 🎤 🎤 🎤";
+
+            try {
+                if (!mediaStream) {
+                    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioContext.state === 'suspended') await audioContext.resume();
+                    analyser = audioContext.createAnalyser();
+                    audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+                }
+            } catch (err) {
+                alert("Microphone required for Echo recording: " + err.message);
+                echoPlayBtn.disabled = false;
+                echoPlayBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                return;
+            }
+
+            isEchoRecording = true;
+            const userWhistledMidi = [];
+            let lastCapturedNote = null;
+
+            const recordInterval = setInterval(() => {
+                if (!analyser || !audioContext) return;
+                const buffer = new Float32Array(2048);
+                analyser.getFloatTimeDomainData(buffer);
+                const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+                if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                    const midi = noteFromPitch(rawPitch);
+                    const noteName = getNoteName(midi);
+                    if (noteName !== lastCapturedNote) {
+                        userWhistledMidi.push(midi);
+                        lastCapturedNote = noteName;
+                        echoSequenceDisplay.innerText = userWhistledMidi.map(m => getNoteName(m)).join("  ");
+                    }
+                }
+            }, 150);
+
+            setTimeout(() => {
+                clearInterval(recordInterval);
+                isEchoRecording = false;
+
+                let matches = 0;
+                for (let i = 0; i < Math.min(targetMelodyMidi.length, userWhistledMidi.length); i++) {
+                    if (Math.abs(targetMelodyMidi[i] - userWhistledMidi[i]) <= 1) {
+                        matches++;
+                    }
+                }
+                const scorePct = Math.round((matches / targetMelodyMidi.length) * 100);
+
+                echoPhaseText.innerText = `🎯 Echo Score: ${scorePct}% Match!`;
+                echoSequenceDisplay.innerText = userWhistledMidi.length > 0 ? userWhistledMidi.map(m => getNoteName(m)).join("  ") : "No notes detected";
+                echoResultText.innerText = `Target: [${targetMelodyNames.join(", ")}] | You: [${userWhistledMidi.map(m => getNoteName(m)).join(", ")}]`;
+
+                echoPlayBtn.disabled = false;
+                echoPlayBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                echoPlayBtn.innerText = "Play Again";
+            }, 5000);
         });
 
         staircaseToggleBtn.addEventListener('click', () => {
