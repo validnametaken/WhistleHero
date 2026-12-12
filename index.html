@@ -581,8 +581,8 @@
         });
 
         // Drills
-        let drillTargetMidi = 72, drillHoldProgress = 0;
-        const targetNotesPool = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76];
+        let drillTargetMidi = 60, drillHoldProgress = 0;
+        const targetNotesPool = [53, 55, 57, 58, 60, 62, 64, 65, 67]; // F3 to G4 (Lower, comfortable whistling range)
         function updateDrillLoop() {
             if (!analyser || !audioContext) return;
             const buffer = new Float32Array(2048);
