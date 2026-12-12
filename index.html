@@ -193,7 +193,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.1</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.2</span></div>
         </div>
     </div>
 
@@ -381,11 +381,6 @@
         const modalAccuracy = document.getElementById('modalAccuracy');
         const modalCloseBtn = document.getElementById('modalCloseBtn');
         const highScoreDisplay = document.getElementById('highScoreDisplay');
-
-        const noteStrings = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-        function getNoteName(n) { return noteStrings[n % 12] + (Math.floor(n / 12) - 1); }
-        function noteFromPitch(f) { return Math.round(12 * (Math.log(f / 440) / Math.log(2)) + 69); }
-        function getCentsOffset(f, m) { return Math.floor(1200 * Math.log2(f / (440 * Math.pow(2, (m - 69) / 12)))); }
 
         function loadHighScore(key) { highScoreDisplay.innerText = safeGet('whistlehero_highscore_' + key, '0'); }
         function saveHighScore(key, score) {
