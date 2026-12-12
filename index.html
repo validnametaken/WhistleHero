@@ -183,7 +183,7 @@
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
             <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
             <div>💡 Out-of-range notes colored amber</div>
-            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.8</span></div>
+            <div>🏷️ <span id="appVersionDisplay" class="text-cyan-400 font-mono font-bold">v2.9.9</span></div>
         </div>
     </div>
 
@@ -589,6 +589,10 @@
         tunerToggleBtn.addEventListener('click', () => { if (!isTunerActive) startTuner(); else stopTuner(); });
 
         // Range Finder Game
+        let currentCandidateMidi = null;
+        let candidateFrameCount = 0;
+        const requiredStableFrames = 18; // ~0.3 seconds at 60fps
+
         function updateRangeLoop() {
             if (!analyser || !audioContext) return;
             const buffer = new Float32Array(2048);
@@ -596,13 +600,30 @@
             const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
             if (rawPitch !== -1 && !isNaN(rawPitch)) {
                 const midi = noteFromPitch(rawPitch);
-                if (midi < minFoundMidi) minFoundMidi = midi;
-                if (midi > maxFoundMidi) maxFoundMidi = midi;
+                if (midi === currentCandidateMidi) {
+                    candidateFrameCount++;
+                } else {
+                    currentCandidateMidi = midi;
+                    candidateFrameCount = 1;
+                }
 
-                lowestNoteDisplay.innerText = getNoteName(minFoundMidi) + ` (${minFoundMidi})`;
-                highestNoteDisplay.innerText = getNoteName(maxFoundMidi) + ` (${maxFoundMidi})`;
-                rangeStatus.innerText = `Detected current pitch: ${rawPitch.toFixed(1)} Hz (${getNoteName(midi)}) 🎯`;
-                rangeStatus.className = "text-sm font-semibold text-emerald-400";
+                if (candidateFrameCount >= requiredStableFrames) {
+                    if (midi < minFoundMidi) minFoundMidi = midi;
+                    if (midi > maxFoundMidi) maxFoundMidi = midi;
+                    rangeStatus.innerText = `🎯 Locked Note: ${getNoteName(midi)} (${rawPitch.toFixed(1)} Hz) — Held Stable!`;
+                    rangeStatus.className = "text-sm font-semibold text-emerald-400";
+                } else {
+                    rangeStatus.innerText = `Hold steady: ${getNoteName(midi)} (${Math.round((candidateFrameCount/requiredStableFrames)*100)}%)...`;
+                    rangeStatus.className = "text-sm font-semibold text-cyan-300";
+                }
+
+                lowestNoteDisplay.innerText = minFoundMidi === 999 ? "--" : getNoteName(minFoundMidi) + ` (${minFoundMidi})`;
+                highestNoteDisplay.innerText = maxFoundMidi === -999 ? "--" : getNoteName(maxFoundMidi) + ` (${maxFoundMidi})`;
+            } else {
+                currentCandidateMidi = null;
+                candidateFrameCount = 0;
+                rangeStatus.innerText = "Blow a steady whistle to lock note...";
+                rangeStatus.className = "text-sm font-semibold text-slate-400";
             }
             if (isRangeActive) requestAnimationFrame(updateRangeLoop);
         }
