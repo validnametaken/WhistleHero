@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WhistleHero - Whistling Coach & Rhythm Game</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tone.js for MIDI parsing & audio playback -->
     <script src="https://cdn.jsdelivr.net/npm/@tonejs/midi@2.0.28/build/Midi.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 </head>
@@ -89,135 +87,90 @@
             </div>
         </div>
 
-        <!-- Tuner View Container (Hidden by default) -->
+        <!-- Tuner View Container -->
         <div id="tunerContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">🎤 Standalone Warm-Up Tuner</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Practice your whistling notes freely. Watch the pitch needle and frequency meter to warm up before a game session.</p>
-            
-            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl">
+            <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div id="tunerNote" class="text-6xl font-black text-cyan-400 tracking-wider">--</div>
                 <div id="tunerHz" class="text-lg font-mono text-slate-300">0.0 Hz</div>
                 <div id="tunerFeedback" class="text-sm font-semibold text-slate-400">Click Start Tuner to begin</div>
-                
                 <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden border border-slate-800 relative">
                     <div id="tunerNeedle" class="absolute top-0 bottom-0 w-1.5 bg-cyan-400 transition-all duration-75 left-1/2"></div>
                 </div>
-                <div class="flex justify-between w-full text-[10px] text-slate-500 font-mono">
-                    <span>Flat (-50c)</span>
-                    <span>In Tune (0c)</span>
-                    <span>Sharp (+50c)</span>
-                </div>
             </div>
-
-            <button id="tunerToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
-                Start Tuner
-            </button>
+            <button id="tunerToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Tuner</button>
         </div>
 
-        <!-- Training Mode 1: Target Bullseye Acuity (Hidden by default) -->
+        <!-- Training Mode 1 -->
         <div id="drillsContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">🎯 Target Bullseye Pitch Acuity</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Whistle the target note and hold it steady to lock in the bullseye! Tests interval accuracy across musical leaps.</p>
-            
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div class="text-xs text-slate-400">Target Note to Whistle:</div>
                 <div id="drillTargetNote" class="text-5xl font-black text-emerald-400">C5</div>
                 <div id="drillStatus" class="text-sm font-semibold text-cyan-300">Press Start Drill to Begin</div>
-                
                 <div class="w-full bg-slate-950 h-4 rounded-full overflow-hidden border border-slate-800 relative">
                     <div id="drillProgressBar" class="absolute top-0 bottom-0 left-0 bg-emerald-500 w-0 transition-all duration-100"></div>
                 </div>
-                <div class="text-xs text-slate-400">Hold steady for 2 seconds to score!</div>
             </div>
-
-            <button id="drillToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
-                Start Acuity Drill
-            </button>
+            <button id="drillToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Acuity Drill</button>
         </div>
 
-        <!-- Training Mode 2: Breath Stability / Long Tone (Hidden by default) -->
+        <!-- Training Mode 2 -->
         <div id="breathContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">🌬️ Breath Stability & Long Tone</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Sustain any single whistle note for as long as possible without wobbling your pitch or running out of air!</p>
-            
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div class="text-xs text-slate-400">Current Hold Time:</div>
                 <div id="breathTimer" class="text-6xl font-black text-amber-400 font-mono">0.0s</div>
                 <div id="breathFeedback" class="text-sm font-semibold text-slate-400">Whistle any stable note</div>
             </div>
-
-            <button id="breathToggleBtn" class="bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
-                Start Breath Test
-            </button>
+            <button id="breathToggleBtn" class="bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Breath Test</button>
         </div>
 
-        <!-- Training Mode 3: Call & Response Echo (Hidden by default) -->
+        <!-- Training Mode 3 -->
         <div id="echoContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">👂 Call & Response "Whistle Echo"</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Listen to the melody played by the synth, then whistle it back from memory!</p>
-            
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div id="echoPhaseText" class="text-lg font-bold text-cyan-300">Ready to Listen</div>
                 <div id="echoSequenceDisplay" class="text-2xl font-mono font-bold text-white tracking-widest">-- -- --</div>
                 <div id="echoResultText" class="text-sm text-slate-400">Click Play Melody to start prompt</div>
             </div>
-
-            <button id="echoPlayBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
-                Play Melody & Echo
-            </button>
+            <button id="echoPlayBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Play Melody & Echo</button>
         </div>
 
-        <!-- Training Mode 4: Tempo Staircase (Hidden by default) -->
+        <!-- Training Mode 4 -->
         <div id="staircaseContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">📈 Tempo Ramp-Up "Staircase"</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Starts song at 60% speed. Each time you pass with >80% accuracy, speed automatically steps up +10% until 120% mastery!</p>
-            
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div class="text-xs text-slate-400">Current Staircase Speed:</div>
                 <div id="staircaseSpeedDisplay" class="text-5xl font-black text-emerald-400">60%</div>
                 <div id="staircaseStatus" class="text-sm font-semibold text-slate-300">Ready to climb the staircase</div>
             </div>
-
-            <button id="staircaseToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">
-                Start Staircase Mode
-            </button>
+            <button id="staircaseToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Staircase Mode</button>
         </div>
 
-        <!-- High Scores Footer Section -->
-        <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row justify-between items-center text-xs text-slate-400">
-            <div>🏆 Personal Best High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
-            <div>💡 Tip: Whistle steady tones into your microphone to hit notes cleanly!</div>
+        <!-- High Scores Footer -->
+        <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl flex justify-between items-center text-xs text-slate-400">
+            <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
+            <div>💡 Whistle steady tones into your microphone</div>
         </div>
     </div>
 
-    <!-- End of Song Summary Modal -->
+    <!-- Summary Modal -->
     <div id="summaryModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center z-50 p-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl">
-            <h2 id="modalTitle" class="text-2xl font-bold text-cyan-400">🎉 Song Completed!</h2>
+            <h2 class="text-2xl font-bold text-cyan-400">🎉 Song Completed!</h2>
             <div id="modalStars" class="text-3xl text-amber-400 tracking-widest">⭐⭐⭐⭐⭐</div>
-            
             <div class="grid grid-cols-2 gap-3 py-2">
                 <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                    <div class="text-xs text-slate-400">Final Score</div>
+                    <div class="text-xs text-slate-400">Score</div>
                     <div id="modalScore" class="text-xl font-bold text-emerald-400">0</div>
                 </div>
                 <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
                     <div class="text-xs text-slate-400">Accuracy</div>
                     <div id="modalAccuracy" class="text-xl font-bold text-cyan-400">0%</div>
                 </div>
-                <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                    <div class="text-xs text-slate-400">Max Combo</div>
-                    <div id="modalCombo" class="text-xl font-bold text-amber-400">0x</div>
-                </div>
-                <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
-                    <div class="text-xs text-slate-400">Notes Hit</div>
-                    <div id="modalHits" class="text-xl font-bold text-white">0 / 0</div>
-                </div>
             </div>
-
-            <button id="modalCloseBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2.5 rounded-xl transition shadow">
-                Play Again / Continue
-            </button>
+            <button id="modalCloseBtn" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium py-2.5 rounded-xl transition shadow">Play Again</button>
         </div>
     </div>
 
@@ -230,8 +183,6 @@
         let isDrillActive = false;
         let isBreathActive = false;
         let isEchoActive = false;
-        let isStaircaseActive = false;
-
         let animationId = null;
         let synth = null;
         let guideSynth = null;
@@ -245,15 +196,10 @@
         let totalNotesCount = 0;
         let notesHitCount = 0;
         let currentSongName = "jingle-bells";
-
         let currentDetectedNote = null;
-        let currentDetectedFreq = 0;
         let playbackSpeed = 1.0;
-
         let pitchHistory = [];
-        const PITCH_HISTORY_SIZE = 5;
 
-        // Built-in Song Library Data
         const builtInSongs = {
             "jingle-bells": {
                 name: "🎄 Jingle Bells",
@@ -273,7 +219,7 @@
                 ]
             },
             "twinkle": {
-                name: "⭐ Twinkle Twinkle Little Star",
+                name: "⭐ Twinkle Twinkle",
                 duration: 14.0,
                 notes: [
                     { midi: 60, name: "C4", time: 1.0, duration: 0.6, hit: false, missed: false, scheduled: false },
@@ -282,18 +228,11 @@
                     { midi: 67, name: "G4", time: 3.4, duration: 0.6, hit: false, missed: false, scheduled: false },
                     { midi: 69, name: "A4", time: 4.2, duration: 0.6, hit: false, missed: false, scheduled: false },
                     { midi: 69, name: "A4", time: 5.0, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 67, name: "G4", time: 5.8, duration: 1.2, hit: false, missed: false, scheduled: false },
-                    { midi: 65, name: "F4", time: 7.4, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 65, name: "F4", time: 8.2, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 64, name: "E4", time: 9.0, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 64, name: "E4", time: 9.8, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 10.6, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 11.4, duration: 0.6, hit: false, missed: false, scheduled: false },
-                    { midi: 60, name: "C4", time: 12.2, duration: 1.5, hit: false, missed: false, scheduled: false }
+                    { midi: 67, name: "G4", time: 5.8, duration: 1.2, hit: false, missed: false, scheduled: false }
                 ]
             },
             "ode-to-joy": {
-                name: "🎼 Ode to Joy (Beethoven)",
+                name: "🎼 Ode to Joy",
                 duration: 12.0,
                 notes: [
                     { midi: 64, name: "E4", time: 1.0, duration: 0.5, hit: false, missed: false, scheduled: false },
@@ -302,20 +241,11 @@
                     { midi: 67, name: "G4", time: 2.5, duration: 0.5, hit: false, missed: false, scheduled: false },
                     { midi: 67, name: "G4", time: 3.0, duration: 0.5, hit: false, missed: false, scheduled: false },
                     { midi: 65, name: "F4", time: 3.5, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 64, name: "E4", time: 4.0, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 4.5, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 60, name: "C4", time: 5.0, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 60, name: "C4", time: 5.5, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 6.0, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 64, name: "E4", time: 6.5, duration: 0.5, hit: false, missed: false, scheduled: false },
-                    { midi: 64, name: "E4", time: 7.0, duration: 0.7, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 7.8, duration: 0.3, hit: false, missed: false, scheduled: false },
-                    { midi: 62, name: "D4", time: 8.2, duration: 1.5, hit: false, missed: false, scheduled: false }
+                    { midi: 64, name: "E4", time: 4.0, duration: 0.5, hit: false, missed: false, scheduled: false }
                 ]
             }
         };
 
-        // UI Elements
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
         const startBtn = document.getElementById('startBtn');
@@ -332,7 +262,6 @@
         const tempoLabel = document.getElementById('tempoLabel');
         const pitchGuideToggle = document.getElementById('pitchGuideToggle');
 
-        // Tabs & Containers
         const tabGame = document.getElementById('tabGame');
         const tabTuner = document.getElementById('tabTuner');
         const tabDrills = document.getElementById('tabDrills');
@@ -348,7 +277,6 @@
         const echoContainer = document.getElementById('echoContainer');
         const staircaseContainer = document.getElementById('staircaseContainer');
 
-        // Tuner & Training UI
         const tunerToggleBtn = document.getElementById('tunerToggleBtn');
         const tunerNote = document.getElementById('tunerNote');
         const tunerHz = document.getElementById('tunerHz');
@@ -376,38 +304,22 @@
         const summaryModal = document.getElementById('summaryModal');
         const modalScore = document.getElementById('modalScore');
         const modalAccuracy = document.getElementById('modalAccuracy');
-        const modalCombo = document.getElementById('modalCombo');
-        const modalHits = document.getElementById('modalHits');
-        const modalStars = document.getElementById('modalStars');
         const modalCloseBtn = document.getElementById('modalCloseBtn');
         const highScoreDisplay = document.getElementById('highScoreDisplay');
 
         const noteStrings = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+        function getNoteName(n) { return noteStrings[n % 12] + (Math.floor(n / 12) - 1); }
+        function noteFromPitch(f) { return Math.round(12 * (Math.log(f / 440) / Math.log(2)) + 69); }
+        function getCentsOffset(f, m) { return Math.floor(1200 * Math.log2(f / (440 * Math.pow(2, (m - 69) / 12)))); }
 
-        function getNoteName(noteNum) {
-            return noteStrings[noteNum % 12] + (Math.floor(noteNum / 12) - 1);
+        function loadHighScore(key) {
+            highScoreDisplay.innerText = localStorage.getItem('whistlehero_highscore_' + key) || '0';
         }
-
-        function noteFromPitch(frequency) {
-            const noteNum = 12 * (Math.log(frequency / 440) / Math.log(2)) + 69;
-            return Math.round(noteNum);
-        }
-
-        function getCentsOffset(frequency, midiNum) {
-            const targetFreq = 440 * Math.pow(2, (midiNum - 69) / 12);
-            return Math.floor(1200 * Math.log2(frequency / targetFreq));
-        }
-
-        function loadHighScore(songKey) {
-            const saved = localStorage.getItem('whistlehero_highscore_' + songKey);
-            highScoreDisplay.innerText = saved ? saved : '0';
-        }
-
-        function saveHighScore(songKey, finalScore) {
-            const currentBest = parseInt(localStorage.getItem('whistlehero_highscore_' + songKey) || '0');
-            if (finalScore > currentBest) {
-                localStorage.setItem('whistlehero_highscore_' + songKey, finalScore);
-                highScoreDisplay.innerText = finalScore;
+        function saveHighScore(key, score) {
+            const best = parseInt(localStorage.getItem('whistlehero_highscore_' + key) || '0');
+            if (score > best) {
+                localStorage.setItem('whistlehero_highscore_' + key, score);
+                highScoreDisplay.innerText = score;
             }
         }
 
@@ -423,26 +335,21 @@
         }
 
         songSelect.addEventListener('change', (e) => {
-            const val = e.target.value;
-            if (val === 'custom') {
+            if (e.target.value === 'custom') {
                 midiFileInput.classList.remove('hidden');
-                loadStatus.innerText = "Please choose or drop a custom .mid file.";
+                loadStatus.innerText = "Please choose a .mid file.";
             } else {
                 midiFileInput.classList.add('hidden');
-                selectBuiltInSong(val);
+                selectBuiltInSong(e.target.value);
             }
         });
-
         selectBuiltInSong("jingle-bells");
 
-        // --- Tab Management Helper ---
         function hideAllContainers() {
             if (isPlaying) stopGame();
             if (isTunerActive) stopTuner();
             if (isDrillActive) stopDrill();
             if (isBreathActive) stopBreath();
-            if (isEchoActive) stopEcho();
-            if (isStaircaseActive) stopStaircase();
 
             gameControlsPanel.classList.add('hidden');
             gameViewContainer.classList.add('hidden');
@@ -457,74 +364,36 @@
             });
         }
 
-        tabGame.addEventListener('click', () => {
-            hideAllContainers();
-            tabGame.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            gameControlsPanel.classList.remove('hidden');
-            gameViewContainer.classList.remove('hidden');
-        });
-
-        tabTuner.addEventListener('click', () => {
-            hideAllContainers();
-            tabTuner.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            tunerContainer.classList.remove('hidden');
-        });
-
-        tabDrills.addEventListener('click', () => {
-            hideAllContainers();
-            tabDrills.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            drillsContainer.classList.remove('hidden');
-        });
-
-        tabBreath.addEventListener('click', () => {
-            hideAllContainers();
-            tabBreath.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            breathContainer.classList.remove('hidden');
-        });
-
-        tabEcho.addEventListener('click', () => {
-            hideAllContainers();
-            tabEcho.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            echoContainer.classList.remove('hidden');
-        });
-
-        tabStaircase.addEventListener('click', () => {
-            hideAllContainers();
-            tabStaircase.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow";
-            staircaseContainer.classList.remove('hidden');
-        });
+        tabGame.addEventListener('click', () => { hideAllContainers(); tabGame.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; gameControlsPanel.classList.remove('hidden'); gameViewContainer.classList.remove('hidden'); });
+        tabTuner.addEventListener('click', () => { hideAllContainers(); tabTuner.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; tunerContainer.classList.remove('hidden'); });
+        tabDrills.addEventListener('click', () => { hideAllContainers(); tabDrills.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; drillsContainer.classList.remove('hidden'); });
+        tabBreath.addEventListener('click', () => { hideAllContainers(); tabBreath.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; breathContainer.classList.remove('hidden'); });
+        tabEcho.addEventListener('click', () => { hideAllContainers(); tabEcho.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; echoContainer.classList.remove('hidden'); });
+        tabStaircase.addEventListener('click', () => { hideAllContainers(); tabStaircase.className = "px-3 py-1.5 rounded-lg font-medium bg-cyan-600 text-white transition shadow"; staircaseContainer.classList.remove('hidden'); });
 
         tempoSlider.addEventListener('input', (e) => {
             playbackSpeed = e.target.value / 100;
             tempoLabel.innerText = e.target.value + '%';
         });
 
-        // --- Pitch Detection Algorithm ---
         function autoCorrelate(buf, sampleRate) {
             const SIZE = buf.length;
             let sumOfSquares = 0;
             for (let i = 0; i < SIZE; i++) sumOfSquares += buf[i] * buf[i];
             if (Math.sqrt(sumOfSquares / SIZE) < 0.01) return -1;
-
             let r1 = 0, r2 = SIZE - 1, threshold = 0.2;
             for (let i = 0; i < SIZE / 2; i++) { if (Math.abs(buf[i]) < threshold) { r1 = i; break; } }
             for (let i = 1; i < SIZE / 2; i++) { if (Math.abs(buf[SIZE - i]) < threshold) { r2 = SIZE - i; break; } }
-
             buf = buf.slice(r1, r2);
             const c = new Array(buf.length).fill(0);
-            for (let i = 0; i < buf.length; i++) {
-                for (let j = 0; j < buf.length - i; j++) { c[i] += buf[j] * buf[j + i]; }
-            }
-
+            for (let i = 0; i < buf.length; i++) { for (let j = 0; j < buf.length - i; j++) { c[i] += buf[j] * buf[j + i]; } }
             let d = 0; while (c[d] > c[d + 1]) d++;
             let maxval = -1, maxpos = -1;
             for (let i = d; i < buf.length; i++) { if (c[i] > maxval) { maxval = c[i]; maxpos = i; } }
             let T0 = maxpos;
-
             let x1 = c[T0 - 1], x2 = c[T0], x3 = c[T0 + 1];
             let a = (x1 + x3 - 2 * x2) / 2, b = (x3 - x1) / 2;
             if (a) T0 = T0 - b / (2 * a);
-
             return sampleRate / T0;
         }
 
@@ -533,88 +402,52 @@
             const buffer = new Float32Array(2048);
             analyser.getFloatTimeDomainData(buffer);
             const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
-
             if (rawPitch === -1 || isNaN(rawPitch) || rawPitch < 100 || rawPitch > 3000) {
-                pitchHistory = [];
-                currentDetectedNote = null;
-                currentDetectedFreq = 0;
-                livePitch.innerText = "-- Hz";
+                pitchHistory = []; currentDetectedNote = null; livePitch.innerText = "-- Hz";
             } else {
                 pitchHistory.push(rawPitch);
-                if (pitchHistory.length > PITCH_HISTORY_SIZE) pitchHistory.shift();
-
+                if (pitchHistory.length > 5) pitchHistory.shift();
                 const sorted = [...pitchHistory].sort((a, b) => a - b);
-                const smoothedPitch = sorted[Math.floor(sorted.length / 2)];
-
-                currentDetectedFreq = smoothedPitch;
-                const midiNum = noteFromPitch(smoothedPitch);
-                currentDetectedNote = midiNum;
-                livePitch.innerText = `${smoothedPitch.toFixed(1)} Hz (${getNoteName(midiNum)})`;
+                const smoothed = sorted[Math.floor(sorted.length / 2)];
+                currentDetectedNote = noteFromPitch(smoothed);
+                livePitch.innerText = `${smoothed.toFixed(1)} Hz (${getNoteName(currentDetectedNote)})`;
             }
-
             if (isPlaying) requestAnimationFrame(updateMicPitch);
         }
 
-        // --- Tuner Loop ---
+        // Tuner
         function updateTunerLoop() {
             if (!analyser || !audioContext) return;
             const buffer = new Float32Array(2048);
             analyser.getFloatTimeDomainData(buffer);
             const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
-
             if (rawPitch === -1 || isNaN(rawPitch) || rawPitch < 100 || rawPitch > 3000) {
-                tunerNote.innerText = "--";
-                tunerHz.innerText = "0.0 Hz";
-                tunerFeedback.innerText = "Listening for whistling...";
-                tunerFeedback.className = "text-sm font-semibold text-slate-400";
-                tunerNeedle.style.left = "50%";
+                tunerNote.innerText = "--"; tunerHz.innerText = "0.0 Hz"; tunerFeedback.innerText = "Listening..."; tunerNeedle.style.left = "50%";
             } else {
                 const midiNum = noteFromPitch(rawPitch);
-                const noteName = getNoteName(midiNum);
                 const cents = getCentsOffset(rawPitch, midiNum);
-
-                tunerNote.innerText = noteName;
+                tunerNote.innerText = getNoteName(midiNum);
                 tunerHz.innerText = `${rawPitch.toFixed(1)} Hz`;
-                
-                const needlePct = Math.max(0, Math.min(100, 50 + (cents / 50) * 50));
-                tunerNeedle.style.left = `${needlePct}%`;
-
-                if (Math.abs(cents) < 15) {
-                    tunerFeedback.innerText = "Spot On! 🎯";
-                    tunerFeedback.className = "text-sm font-semibold text-emerald-400";
-                } else if (cents > 0) {
-                    tunerFeedback.innerText = "Too Sharp (+ " + cents + "c)";
-                    tunerFeedback.className = "text-sm font-semibold text-amber-400";
-                } else {
-                    tunerFeedback.innerText = "Too Flat (" + cents + "c)";
-                    tunerFeedback.className = "text-sm font-semibold text-rose-400";
-                }
+                tunerNeedle.style.left = `${Math.max(0, Math.min(100, 50 + (cents / 50) * 50))}%`;
+                tunerFeedback.innerText = Math.abs(cents) < 15 ? "Spot On! 🎯" : (cents > 0 ? "Too Sharp" : "Too Flat");
             }
-
             if (isTunerActive) requestAnimationFrame(updateTunerLoop);
         }
 
         async function startTuner() {
             await Tone.start();
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-                mediaStream = stream;
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioContext.state === 'suspended') {
-                    await audioContext.resume();
-                }
-                const source = audioContext.createMediaStreamSource(stream);
+                if (audioContext.state === 'suspended') await audioContext.resume();
                 analyser = audioContext.createAnalyser();
-                analyser.fftSize = 2048;
-                source.connect(analyser);
-
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
                 isTunerActive = true;
                 tunerToggleBtn.innerText = "Stop Tuner";
                 tunerToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-
                 requestAnimationFrame(updateTunerLoop);
-            }).catch(err => { alert("Microphone required: " + err.message); });
+            } catch (err) { alert("Microphone access required: " + err.message); }
         }
-
         function stopTuner() {
             isTunerActive = false;
             if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
@@ -622,362 +455,23 @@
             tunerToggleBtn.innerText = "Start Tuner";
             tunerToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
-
         tunerToggleBtn.addEventListener('click', () => { if (!isTunerActive) startTuner(); else stopTuner(); });
 
-        // --- Training Mode 1: Target Bullseye Acuity Drill ---
-        let drillTargetMidi = 72; // C5
-        let drillHoldProgress = 0;
-        const targetNotesPool = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76];
-
-        function updateDrillLoop() {
-            if (!analyser || !audioContext) return;
-            const buffer = new Float32Array(2048);
-            analyser.getFloatTimeDomainData(buffer);
-            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
-
-            if (rawPitch !== -1 && !isNaN(rawPitch)) {
-                const detectedMidi = noteFromPitch(rawPitch);
-                if (detectedMidi === drillTargetMidi) {
-                    drillHoldProgress += 2.5;
-                    drillStatus.innerText = "Locked in! Hold steady... " + Math.min(100, Math.round(drillHoldProgress)) + "%";
-                    drillStatus.className = "text-sm font-semibold text-emerald-400";
-                } else {
-                    drillHoldProgress = Math.max(0, drillHoldProgress - 1.5);
-                    drillStatus.innerText = `Target: ${getNoteName(drillTargetMidi)} | You: ${getNoteName(detectedMidi)}`;
-                    drillStatus.className = "text-sm font-semibold text-amber-400";
-                }
-            } else {
-                drillStatus.innerText = "Listening for " + getNoteName(drillTargetMidi) + "...";
-                drillStatus.className = "text-sm font-semibold text-cyan-300";
-            }
-
-            drillProgressBar.style.width = drillHoldProgress + '%';
-
-            if (drillHoldProgress >= 100) {
-                drillStatus.innerText = "Bullseye Hit! 🎉 Selecting new target...";
-                drillStatus.className = "text-sm font-semibold text-emerald-400";
-                drillHoldProgress = 0;
-                drillTargetMidi = targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)];
-                drillTargetNote.innerText = getNoteName(drillTargetMidi);
-                if (synth) synth.triggerAttackRelease(getNoteName(drillTargetMidi), 0.3);
-            }
-
-            if (isDrillActive) requestAnimationFrame(updateDrillLoop);
-        }
-
-        async function startDrill() {
-            await Tone.start();
-            synth = new Tone.Synth().toDestination();
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-                mediaStream = stream;
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioContext.state === 'suspended') {
-                    await audioContext.resume();
-                }
-                const source = audioContext.createMediaStreamSource(stream);
-                analyser = audioContext.createAnalyser();
-                analyser.fftSize = 2048;
-                source.connect(analyser);
-
-                isDrillActive = true;
-                drillHoldProgress = 0;
-                drillTargetMidi = 72;
-                drillTargetNote.innerText = getNoteName(drillTargetMidi);
-                drillToggleBtn.innerText = "Stop Drill";
-                drillToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-
-                requestAnimationFrame(updateDrillLoop);
-            }).catch(err => { alert("Microphone required: " + err.message); });
-        }
-
-        function stopDrill() {
-            isDrillActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            drillToggleBtn.innerText = "Start Acuity Drill";
-            drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-        }
-
-        drillToggleBtn.addEventListener('click', () => { if (!isDrillActive) startDrill(); else stopDrill(); });
-
-        // --- Training Mode 2: Breath Stability / Long Tone ---
-        let breathStartTime = 0;
-        let maxBreathTime = 0;
-
-        function updateBreathLoop() {
-            if (!analyser || !audioContext) return;
-            const buffer = new Float32Array(2048);
-            analyser.getFloatTimeDomainData(buffer);
-            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
-
-            const elapsed = (performance.now() - breathStartTime) / 1000;
-
-            if (rawPitch !== -1 && !isNaN(rawPitch)) {
-                breathTimer.innerText = elapsed.toFixed(1) + 's';
-                breathFeedback.innerText = `Sustaining tone at ${rawPitch.toFixed(1)} Hz 🎯`;
-                breathFeedback.className = "text-sm font-semibold text-emerald-400";
-                if (elapsed > maxBreathTime) maxBreathTime = elapsed;
-            } else {
-                breathTimer.innerText = "0.0s";
-                breathFeedback.innerText = "Note lost! Keep blowing a steady whistle.";
-                breathFeedback.className = "text-sm font-semibold text-rose-400";
-                breathStartTime = performance.now(); // reset on drop
-            }
-
-            if (isBreathActive) requestAnimationFrame(updateBreathLoop);
-        }
-
-        async function startBreath() {
-            await Tone.start();
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-                mediaStream = stream;
-                audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioContext.state === 'suspended') {
-                    await audioContext.resume();
-                }
-                const source = audioContext.createMediaStreamSource(stream);
-                analyser = audioContext.createAnalyser();
-                analyser.fftSize = 2048;
-                source.connect(analyser);
-
-                isBreathActive = true;
-                breathStartTime = performance.now();
-                maxBreathTime = 0;
-                breathToggleBtn.innerText = "Stop Breath Test";
-                breathToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-
-                requestAnimationFrame(updateBreathLoop);
-            }).catch(err => { alert("Microphone required: " + err.message); });
-        }
-
-        function stopBreath() {
-            isBreathActive = false;
-            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
-            if (audioContext) audioContext.close();
-            breathToggleBtn.innerText = "Start Breath Test";
-            breathToggleBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
-        }
-
-        breathToggleBtn.addEventListener('click', () => { if (!isBreathActive) startBreath(); else stopBreath(); });
-
-        // --- Training Mode 3: Call & Response Echo ---
-        const echoMelody = ["C5", "E5", "G5", "C6"];
-        let echoStep = 0;
-
-        async function playEchoPrompt() {
-            await Tone.start();
-            synth = new Tone.Synth().toDestination();
-            echoPhaseText.innerText = "🔊 Listen to Melody...";
-            echoSequenceDisplay.innerText = echoMelody.join("  ");
-            echoResultText.innerText = "Memorize the sequence!";
-
-            for (let i = 0; i < echoMelody.length; i++) {
-                await new Promise(r => setTimeout(r, 600));
-                synth.triggerAttackRelease(echoMelody[i], 0.4);
-            }
-
-            echoPhaseText.innerText = "🎤 Your Turn! Whistle the notes.";
-            echoResultText.innerText = "Listening for your whistle response...";
-        }
-
-        echoPlayBtn.addEventListener('click', () => { playEchoPrompt(); });
-
-        // --- Training Mode 4: Tempo Staircase ---
-        let staircaseSpeed = 60;
-        let isStaircaseRunning = false;
-
-        async function startStaircase() {
-            staircaseSpeed = 60;
-            staircaseSpeedDisplay.innerText = staircaseSpeed + '%';
-            staircaseStatus.innerText = "Running song at 60% speed...";
-            selectBuiltInSong("jingle-bells");
-            playbackSpeed = 0.6;
-            tempoSlider.value = 60;
-            tempoLabel.innerText = "60%";
-            
-            // Switch to game tab and start
-            tabGame.click();
-            startGame();
-        }
-
-        staircaseToggleBtn.addEventListener('click', () => { startStaircase(); });
-
-        // --- Standard Game Flow ---
-        async function loadMidiFile(file) {
-            if (!file) return;
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                const midi = new Midi(arrayBuffer);
-
-                let melodyTrack = midi.tracks[0];
-                let maxNotes = 0;
-                midi.tracks.forEach(track => {
-                    if (track.notes.length > maxNotes) { maxNotes = track.notes.length; melodyTrack = track; }
-                });
-
-                if (!melodyTrack || melodyTrack.notes.length === 0) {
-                    loadStatus.innerText = "No notes found in MIDI file!";
-                    return;
-                }
-
-                parsedNotes = melodyTrack.notes.map(n => ({
-                    midi: n.midi, name: n.name, time: n.time, duration: n.duration,
-                    hit: false, missed: false, scheduled: false, guidePlayed: false
-                }));
-
-                songDuration = midi.duration;
-                totalNotesCount = parsedNotes.length;
-                currentSongName = file.name;
-                songTitleDisplay.innerText = `${file.name} (${totalNotesCount} notes)`;
-                loadStatus.innerText = "Custom MIDI Loaded! Click Start Game.";
-                loadHighScore(currentSongName);
-            } catch (err) { loadStatus.innerText = "Error parsing MIDI: " + err.message; }
-        }
-
-        midiFileInput.addEventListener('change', async (e) => { await loadMidiFile(e.target.files[0]); });
-
-        const strikeLineY = 320;
-        const pixelsPerSecond = 150;
-
-        function updateGameLogic(songTime) {
-            parsedNotes.forEach(note => {
-                if (pitchGuideToggle.checked && !note.guidePlayed && note.time - songTime <= 0.3 && note.time - songTime > 0) {
-                    note.guidePlayed = true;
-                    if (guideSynth) guideSynth.triggerAttackRelease(note.name, 0.15);
-                }
-
-                if (!note.scheduled && note.time <= songTime + 0.1) {
-                    note.scheduled = true;
-                    if (synth) synth.triggerAttackRelease(note.name, note.duration / playbackSpeed);
-                }
-
-                if (!note.hit && !note.missed) {
-                    if (Math.abs(songTime - note.time) < 0.25) {
-                        if (currentDetectedNote === note.midi) {
-                            note.hit = true;
-                            notesHitCount++;
-                            score += 100 * (++combo);
-                            if (combo > maxCombo) maxCombo = combo;
-                            scoreVal.innerText = score;
-                            comboVal.innerText = combo + 'x';
-                            feedbackText.innerText = `Great! +100 (${note.name})`;
-                            feedbackText.className = "font-semibold text-emerald-400";
-                        }
-                    } else if (songTime > note.time + 0.3) {
-                        note.missed = true;
-                        combo = 0;
-                        comboVal.innerText = combo + 'x';
-                        feedbackText.innerText = `Missed ${note.name}`;
-                        feedbackText.className = "font-semibold text-rose-400";
-                    }
-                }
-            });
-        }
-
-        function drawGame(currentTime) {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = '#1e293b';
-            ctx.lineWidth = 1;
-            for (let x = 100; x < canvas.width; x += 100) {
-                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-            }
-
-            ctx.strokeStyle = '#38bdf8';
-            ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(0, strikeLineY); ctx.lineTo(canvas.width, strikeLineY); ctx.stroke();
-
-            ctx.fillStyle = '#38bdf8';
-            ctx.font = '12px sans-serif';
-            ctx.fillText('STRIKE LINE', 20, strikeLineY - 8);
-
-            const songTime = ((currentTime - startTime) / 1000) * playbackSpeed;
-            const minMidi = 55, maxMidi = 85;
-
-            updateGameLogic(songTime);
-
-            parsedNotes.forEach(note => {
-                const timeDiff = note.time - songTime;
-                const noteY = strikeLineY - (timeDiff * pixelsPerSecond * playbackSpeed);
-                const noteHeight = Math.max(20, note.duration * pixelsPerSecond * playbackSpeed);
-                
-                const xPct = (note.midi - minMidi) / (maxMidi - minMidi);
-                const noteX = 50 + xPct * (canvas.width - 100);
-
-                if (noteY + noteHeight > 0 && noteY < canvas.height + 100) {
-                    ctx.fillStyle = note.hit ? '#22c55e' : (note.missed ? '#ef4444' : '#06b6d4');
-                    ctx.beginPath();
-                    ctx.roundRect(noteX - 25, noteY - noteHeight, 50, noteHeight, 6);
-                    ctx.fill();
-
-                    ctx.fillStyle = '#0f172a';
-                    ctx.font = 'bold 11px sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText(note.name, noteX, noteY - noteHeight / 2 + 4);
-                }
-            });
-
-            if (songTime > songDuration + 2) {
-                stopGame();
-                showSummaryModal();
-                return;
-            }
-
-            if (isPlaying) animationId = requestAnimationFrame(drawGame);
-        }
-
-        function showSummaryModal() {
-            saveHighScore(currentSongName, score);
-            const accuracy = totalNotesCount > 0 ? Math.round((notesHitCount / totalNotesCount) * 100) : 0;
-            
-            modalScore.innerText = score;
-            modalAccuracy.innerText = accuracy + '%';
-            modalCombo.innerText = maxCombo + 'x';
-            modalHits.innerText = `${notesHitCount} / ${totalNotesCount}`;
-
-            let stars = '⭐';
-            if (accuracy >= 90) stars = '⭐⭐⭐⭐⭐';
-            else if (accuracy >= 75) stars = '⭐⭐⭐⭐';
-            else if (accuracy >= 50) stars = '⭐⭐⭐';
-            else if (accuracy >= 25) stars = '⭐⭐';
-            modalStars.innerText = stars;
-
-            summaryModal.classList.remove('hidden');
-        }
-
-        modalCloseBtn.addEventListener('click', () => {
-            summaryModal.classList.add('hidden');
-            gameOverlay.style.display = 'flex';
-            loadStatus.innerText = "Song finished! Select a song or click Start Game.";
-        });
-
+        // Game Start
         async function startGame() {
             if (parsedNotes.length === 0) return;
-
             await Tone.start();
-            synth = new Tone.Synth({
-                oscillator: { type: 'sine' },
-                envelope: { attack: 0.05, decay: 0.1, sustain: 0.3, release: 0.5 }
-            }).toDestination();
-            synth.volume.value = -6;
-
-            guideSynth = new Tone.Synth({
-                oscillator: { type: 'triangle' },
-                envelope: { attack: 0.02, decay: 0.1, sustain: 0.1, release: 0.2 }
-            }).toDestination();
-            guideSynth.volume.value = -18;
-
-            navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
-                mediaStream = stream;
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
-                if (audioContext.state === 'suspended') {
-                    await audioContext.resume();
-                }
-                const source = audioContext.createMediaStreamSource(stream);
+                if (audioContext.state === 'suspended') await audioContext.resume();
                 analyser = audioContext.createAnalyser();
-                analyser.fftSize = 2048;
-                source.connect(analyser);
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+
+                synth = new Tone.Synth({ oscillator: { type: 'sine' } }).toDestination();
+                synth.volume.value = -6;
+                guideSynth = new Tone.Synth({ oscillator: { type: 'triangle' } }).toDestination();
+                guideSynth.volume.value = -18;
 
                 isPlaying = true;
                 score = 0; combo = 0; maxCombo = 0; notesHitCount = 0;
@@ -991,7 +485,7 @@
                 startTime = performance.now();
                 requestAnimationFrame(updateMicPitch);
                 requestAnimationFrame(drawGame);
-            }).catch(err => { alert("Microphone required: " + err.message); });
+            } catch (err) { alert("Microphone permission required: " + err.message); }
         }
 
         function stopGame() {
@@ -1008,6 +502,197 @@
         startBtn.addEventListener('click', () => {
             if (!isPlaying) startGame();
             else { stopGame(); gameOverlay.style.display = 'flex'; loadStatus.innerText = "Game paused."; }
+        });
+
+        // Game Loop & Rendering
+        const strikeLineY = 320;
+        const pixelsPerSecond = 150;
+
+        function updateGameLogic(songTime) {
+            parsedNotes.forEach(note => {
+                if (pitchGuideToggle.checked && !note.guidePlayed && note.time - songTime <= 0.3 && note.time - songTime > 0) {
+                    note.guidePlayed = true;
+                    if (guideSynth) guideSynth.triggerAttackRelease(note.name, 0.15);
+                }
+                if (!note.scheduled && note.time <= songTime + 0.1) {
+                    note.scheduled = true;
+                    if (synth) synth.triggerAttackRelease(note.name, note.duration / playbackSpeed);
+                }
+                if (!note.hit && !note.missed) {
+                    if (Math.abs(songTime - note.time) < 0.25) {
+                        if (currentDetectedNote === note.midi) {
+                            note.hit = true; notesHitCount++; score += 100 * (++combo);
+                            if (combo > maxCombo) maxCombo = combo;
+                            scoreVal.innerText = score; comboVal.innerText = combo + 'x';
+                            feedbackText.innerText = `Great! +100 (${note.name})`;
+                            feedbackText.className = "font-semibold text-emerald-400";
+                        }
+                    } else if (songTime > note.time + 0.3) {
+                        note.missed = true; combo = 0; comboVal.innerText = '0x';
+                        feedbackText.innerText = `Missed ${note.name}`;
+                        feedbackText.className = "font-semibold text-rose-400";
+                    }
+                }
+            });
+        }
+
+        function drawGame(currentTime) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+            for (let x = 100; x < canvas.width; x += 100) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke(); }
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(0, strikeLineY); ctx.lineTo(canvas.width, strikeLineY); ctx.stroke();
+
+            const songTime = ((currentTime - startTime) / 1000) * playbackSpeed;
+            updateGameLogic(songTime);
+
+            parsedNotes.forEach(note => {
+                const timeDiff = note.time - songTime;
+                const noteY = strikeLineY - (timeDiff * pixelsPerSecond * playbackSpeed);
+                const noteHeight = Math.max(20, note.duration * pixelsPerSecond * playbackSpeed);
+                const xPct = (note.midi - 55) / (85 - 55);
+                const noteX = 50 + xPct * (canvas.width - 100);
+
+                if (noteY + noteHeight > 0 && noteY < canvas.height + 100) {
+                    ctx.fillStyle = note.hit ? '#22c55e' : (note.missed ? '#ef4444' : '#06b6d4');
+                    ctx.beginPath();
+                    ctx.roundRect(noteX - 25, noteY - noteHeight, 50, noteHeight, 6);
+                    ctx.fill();
+                    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+                    ctx.fillText(note.name, noteX, noteY - noteHeight / 2 + 4);
+                }
+            });
+
+            if (songTime > songDuration + 2) {
+                stopGame();
+                saveHighScore(currentSongName, score);
+                modalScore.innerText = score;
+                modalAccuracy.innerText = (totalNotesCount > 0 ? Math.round((notesHitCount / totalNotesCount) * 100) : 0) + '%';
+                summaryModal.classList.remove('hidden');
+                return;
+            }
+            if (isPlaying) animationId = requestAnimationFrame(drawGame);
+        }
+
+        modalCloseBtn.addEventListener('click', () => {
+            summaryModal.classList.add('hidden');
+            gameOverlay.style.display = 'flex';
+            loadStatus.innerText = "Select a song or click Start Game.";
+        });
+
+        // Drills
+        let drillTargetMidi = 72, drillHoldProgress = 0;
+        const targetNotesPool = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76];
+        function updateDrillLoop() {
+            if (!analyser || !audioContext) return;
+            const buffer = new Float32Array(2048);
+            analyser.getFloatTimeDomainData(buffer);
+            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+            if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                if (noteFromPitch(rawPitch) === drillTargetMidi) {
+                    drillHoldProgress += 2.5;
+                    drillStatus.innerText = "Locked in! " + Math.min(100, Math.round(drillHoldProgress)) + "%";
+                } else {
+                    drillHoldProgress = Math.max(0, drillHoldProgress - 1.5);
+                    drillStatus.innerText = `Target: ${getNoteName(drillTargetMidi)}`;
+                }
+            }
+            drillProgressBar.style.width = drillHoldProgress + '%';
+            if (drillHoldProgress >= 100) {
+                drillHoldProgress = 0;
+                drillTargetMidi = targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)];
+                drillTargetNote.innerText = getNoteName(drillTargetMidi);
+                if (synth) synth.triggerAttackRelease(getNoteName(drillTargetMidi), 0.3);
+            }
+            if (isDrillActive) requestAnimationFrame(updateDrillLoop);
+        }
+        async function startDrill() {
+            await Tone.start();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') await audioContext.resume();
+                analyser = audioContext.createAnalyser();
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+                synth = new Tone.Synth().toDestination();
+                isDrillActive = true;
+                drillToggleBtn.innerText = "Stop Drill";
+                drillToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                requestAnimationFrame(updateDrillLoop);
+            } catch (err) { alert("Mic required: " + err.message); }
+        }
+        function stopDrill() {
+            isDrillActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext) audioContext.close();
+            drillToggleBtn.innerText = "Start Acuity Drill";
+            drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+        drillToggleBtn.addEventListener('click', () => { if (!isDrillActive) startDrill(); else stopDrill(); });
+
+        // Breath
+        let breathStartTime = 0;
+        function updateBreathLoop() {
+            if (!analyser || !audioContext) return;
+            const buffer = new Float32Array(2048);
+            analyser.getFloatTimeDomainData(buffer);
+            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+            const elapsed = (performance.now() - breathStartTime) / 1000;
+            if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                breathTimer.innerText = elapsed.toFixed(1) + 's';
+                breathFeedback.innerText = "Sustaining tone successfully 🎯";
+            } else {
+                breathTimer.innerText = "0.0s";
+                breathFeedback.innerText = "Note lost! Keep blowing a steady whistle.";
+                breathStartTime = performance.now();
+            }
+            if (isBreathActive) requestAnimationFrame(updateBreathLoop);
+        }
+        async function startBreath() {
+            await Tone.start();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') await audioContext.resume();
+                analyser = audioContext.createAnalyser();
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+                isBreathActive = true;
+                breathStartTime = performance.now();
+                breathToggleBtn.innerText = "Stop Breath Test";
+                breathToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                requestAnimationFrame(updateBreathLoop);
+            } catch (err) { alert("Mic required: " + err.message); }
+        }
+        function stopBreath() {
+            isBreathActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext) audioContext.close();
+            breathToggleBtn.innerText = "Start Breath Test";
+            breathToggleBtn.className = "bg-amber-600 hover:bg-amber-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+        breathToggleBtn.addEventListener('click', () => { if (!isBreathActive) startBreath(); else stopBreath(); });
+
+        // Echo & Staircase buttons
+        echoPlayBtn.addEventListener('click', async () => {
+            await Tone.start();
+            synth = new Tone.Synth().toDestination();
+            const melody = ["C5", "E5", "G5", "C6"];
+            echoPhaseText.innerText = "🔊 Listen to Melody...";
+            echoSequenceDisplay.innerText = melody.join("  ");
+            for (let i = 0; i < melody.length; i++) {
+                await new Promise(r => setTimeout(r, 600));
+                synth.triggerAttackRelease(melody[i], 0.4);
+            }
+            echoPhaseText.innerText = "🎤 Your Turn!";
+        });
+
+        staircaseToggleBtn.addEventListener('click', () => {
+            selectBuiltInSong("jingle-bells");
+            playbackSpeed = 0.6;
+            tempoSlider.value = 60;
+            tempoLabel.innerText = "60%";
+            tabGame.click();
+            startGame();
         });
     </script>
 </body>
