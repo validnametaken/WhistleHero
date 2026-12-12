@@ -107,7 +107,7 @@
             <h2 class="text-xl font-bold text-cyan-400">🎯 Target Bullseye Pitch Acuity</h2>
             <div class="bg-slate-900 border border-slate-800 p-8 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div class="text-xs text-slate-400">Select Target Note to Practice:</div>
-                <select id="drillNoteSelect" class="bg-slate-800 border border-slate-700 text-cyan-300 text-sm font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:border-cyan-500 mb-2">
+                <select id="drillNoteSelect" class="bg-slate-800 border border-slate-700 text-cyan-300 text-sm font-bold rounded-lg px-3 py-1.5 focus:outline-none focus:border-cyan-500 mb-1">
                     <option value="random">🎲 Random (Comfortable Range)</option>
                     <option value="53">F3 (174.6 Hz)</option>
                     <option value="55">G3 (196.0 Hz)</option>
@@ -118,7 +118,10 @@
                     <option value="64">E4 (329.6 Hz)</option>
                     <option value="65">F4 (349.2 Hz)</option>
                     <option value="67">G4 (392.0 Hz)</option>
+                    <option value="72">C5 (523.3 Hz)</option>
+                    <option value="79">G5 (784.0 Hz)</option>
                 </select>
+                <div id="drillRangeWarning" class="text-xs text-amber-400 font-semibold h-4"></div>
                 <div id="drillTargetNote" class="text-5xl font-black text-emerald-400">C4</div>
                 <div id="drillStatus" class="text-sm font-semibold text-cyan-300">Press Start Drill to Begin</div>
                 <div class="w-full bg-slate-950 h-4 rounded-full overflow-hidden border border-slate-800 relative">
@@ -131,7 +134,7 @@
         <!-- NEW Training Mode: Range Finder Game -->
         <div id="rangeContainer" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-8 flex flex-col items-center justify-center space-y-6 min-h-[400px]">
             <h2 class="text-xl font-bold text-cyan-400">📊 Whistler Range Finder</h2>
-            <p class="text-slate-400 text-sm text-center max-w-md">Find your lowest and highest comfortable whistling notes! Whistle your absolute lowest note, then your highest note.</p>
+            <p class="text-slate-400 text-sm text-center max-w-md">Find your lowest and highest comfortable whistling notes! Whistle your absolute lowest note, then your highest note. Saved automatically to your profile.</p>
             <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl flex flex-col items-center space-y-4 w-full max-w-md shadow-xl text-center">
                 <div class="grid grid-cols-2 gap-4 w-full">
                     <div class="bg-slate-800 p-3 rounded-xl border border-slate-700">
@@ -145,7 +148,10 @@
                 </div>
                 <div id="rangeStatus" class="text-sm font-semibold text-slate-300">Click Start Range Finder and whistle freely</div>
             </div>
-            <button id="rangeToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Range Finder</button>
+            <div class="flex gap-3">
+                <button id="rangeToggleBtn" class="bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Range Finder</button>
+                <button id="rangeSaveBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Save to Profile</button>
+            </div>
         </div>
 
         <!-- Training Mode 2: Breath -->
@@ -181,10 +187,11 @@
             <button id="staircaseToggleBtn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow">Start Staircase Mode</button>
         </div>
 
-        <!-- High Scores Footer -->
-        <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl flex justify-between items-center text-xs text-slate-400">
+        <!-- High Scores & Range Footer -->
+        <div class="bg-slate-800/40 border border-slate-800 p-4 rounded-xl flex flex-col md:flex-row justify-between items-center text-xs text-slate-400 gap-2">
             <div>🏆 High Score: <span id="highScoreDisplay" class="text-emerald-400 font-bold">0</span></div>
-            <div>💡 Whistle steady tones into your microphone</div>
+            <div>📊 Vocal Range: <span id="footerRangeDisplay" class="text-cyan-400 font-bold">D4 - A6</span></div>
+            <div>💡 Notes outside your range are color-coded in amber/rose!</div>
         </div>
     </div>
 
@@ -215,7 +222,18 @@
         let parsedNotes = [], songDuration = 0, startTime = 0, score = 0, combo = 0, maxCombo = 0, totalNotesCount = 0, notesHitCount = 0;
         let currentSongName = "jingle-bells", currentDetectedNote = null, playbackSpeed = 1.0, pitchHistory = [];
 
+        // Saved Range (Default D4 (62) to A6 (93))
+        let userMinMidi = parseInt(localStorage.getItem('whistlehero_range_min') || '62');
+        let userMaxMidi = parseInt(localStorage.getItem('whistlehero_range_max') || '93');
         let minFoundMidi = 999, maxFoundMidi = -999;
+
+        function updateFooterRange() {
+            const footerRangeDisplay = document.getElementById('footerRangeDisplay');
+            if (footerRangeDisplay) {
+                footerRangeDisplay.innerText = `${getNoteName(userMinMidi)} - ${getNoteName(userMaxMidi)}`;
+            }
+        }
+        updateFooterRange();
 
         const builtInSongs = {
             "jingle-bells": {
@@ -307,11 +325,13 @@
         const drillProgressBar = document.getElementById('drillProgressBar');
         const drillToggleBtn = document.getElementById('drillToggleBtn');
         const drillNoteSelect = document.getElementById('drillNoteSelect');
+        const drillRangeWarning = document.getElementById('drillRangeWarning');
 
         const lowestNoteDisplay = document.getElementById('lowestNoteDisplay');
         const highestNoteDisplay = document.getElementById('highestNoteDisplay');
         const rangeStatus = document.getElementById('rangeStatus');
         const rangeToggleBtn = document.getElementById('rangeToggleBtn');
+        const rangeSaveBtn = document.getElementById('rangeSaveBtn');
 
         const breathTimer = document.getElementById('breathTimer');
         const breathFeedback = document.getElementById('breathFeedback');
@@ -364,6 +384,36 @@
             }
         });
         selectBuiltInSong("jingle-bells");
+
+        midiFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            loadStatus.innerText = "Loading MIDI file...";
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const midi = new Midi(arrayBuffer);
+                const notes = [];
+                midi.tracks.forEach(track => {
+                    track.notes.forEach(n => {
+                        notes.push({ midi: n.midi, name: n.name, time: n.time, duration: n.duration, hit: false, missed: false, scheduled: false });
+                    });
+                });
+                notes.sort((a, b) => a.time - b.time);
+                if (notes.length === 0) {
+                    loadStatus.innerText = "No notes found in MIDI file!";
+                    return;
+                }
+                parsedNotes = notes;
+                songDuration = notes[notes.length - 1].time + 3.0;
+                totalNotesCount = notes.length;
+                currentSongName = file.name;
+                songTitleDisplay.innerText = `${file.name} (${totalNotesCount} notes)`;
+                loadStatus.innerText = `Loaded ${file.name}! Click Start Game.`;
+                loadHighScore(currentSongName);
+            } catch (err) {
+                loadStatus.innerText = "Error parsing MIDI: " + err.message;
+            }
+        });
 
         function hideAllContainers() {
             if (isPlaying) stopGame();
@@ -420,6 +470,54 @@
             return sampleRate / T0;
         }
 
+        // Standalone Tuner
+        function updateTunerLoop() {
+            if (!analyser || !audioContext) return;
+            const buffer = new Float32Array(2048);
+            analyser.getFloatTimeDomainData(buffer);
+            const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+            if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                const midi = noteFromPitch(rawPitch);
+                const noteName = getNoteName(midi);
+                const cents = getCentsOffset(rawPitch, midi);
+                tunerNote.innerText = noteName;
+                tunerHz.innerText = rawPitch.toFixed(1) + ' Hz';
+                tunerNeedle.style.left = `calc(50% + ${Math.max(-50, Math.min(50, cents))}%)`;
+                const isOutOfRange = (midi < userMinMidi || midi > userMaxMidi);
+                tunerFeedback.innerText = isOutOfRange ? `⚠️ Outside your range (${getNoteName(userMinMidi)}-${getNoteName(userMaxMidi)})` : (Math.abs(cents) < 10 ? "🎯 Perfect Pitch!" : (cents > 0 ? "Sharp ⬆️" : "Flat ⬇️"));
+                tunerFeedback.className = isOutOfRange ? "text-sm font-semibold text-amber-400" : "text-sm font-semibold text-emerald-400";
+            } else {
+                tunerNote.innerText = "--";
+                tunerHz.innerText = "0.0 Hz";
+                tunerFeedback.innerText = "Blow a steady whistle";
+            }
+            if (isTunerActive) requestAnimationFrame(updateTunerLoop);
+        }
+
+        async function startTuner() {
+            await Tone.start();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') await audioContext.resume();
+                analyser = audioContext.createAnalyser();
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+                isTunerActive = true;
+                tunerToggleBtn.innerText = "Stop Tuner";
+                tunerToggleBtn.className = "bg-rose-600 hover:bg-rose-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+                requestAnimationFrame(updateTunerLoop);
+            } catch (err) { alert("Mic required: " + err.message); }
+        }
+
+        function stopTuner() {
+            isTunerActive = false;
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext) audioContext.close();
+            tunerToggleBtn.innerText = "Start Tuner";
+            tunerToggleBtn.className = "bg-cyan-600 hover:bg-cyan-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
+        }
+        tunerToggleBtn.addEventListener('click', () => { if (!isTunerActive) startTuner(); else stopTuner(); });
+
         // Range Finder Game
         function updateRangeLoop() {
             if (!analyser || !audioContext) return;
@@ -467,16 +565,39 @@
 
         rangeToggleBtn.addEventListener('click', () => { if (!isRangeActive) startRangeFinder(); else stopRange(); });
 
-        // Drills
+        rangeSaveBtn.addEventListener('click', () => {
+            if (minFoundMidi !== 999 && maxFoundMidi !== -999) {
+                userMinMidi = minFoundMidi;
+                userMaxMidi = maxFoundMidi;
+                localStorage.setItem('whistlehero_range_min', userMinMidi);
+                localStorage.setItem('whistlehero_range_max', userMaxMidi);
+                updateFooterRange();
+                alert(`Saved new range: ${getNoteName(userMinMidi)} - ${getNoteName(userMaxMidi)}!`);
+            } else {
+                alert("Please run Range Finder first to detect your range.");
+            }
+        });
+
+        // Drills & Range Warning
         let drillTargetMidi = 60, drillHoldProgress = 0;
-        const targetNotesPool = [53, 55, 57, 58, 60, 62, 64, 65, 67];
+        const targetNotesPool = [53, 55, 57, 58, 60, 62, 64, 65, 67, 72];
+
+        function checkDrillRange() {
+            if (drillTargetMidi < userMinMidi || drillTargetMidi > userMaxMidi) {
+                drillRangeWarning.innerText = `⚠️ Note ${getNoteName(drillTargetMidi)} is outside your saved range (${getNoteName(userMinMidi)}-${getNoteName(userMaxMidi)})`;
+            } else {
+                drillRangeWarning.innerText = `✨ Within your comfortable vocal range`;
+            }
+        }
 
         drillNoteSelect.addEventListener('change', (e) => {
             const val = e.target.value;
             drillTargetMidi = val === 'random' ? targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)] : parseInt(val);
             drillTargetNote.innerText = getNoteName(drillTargetMidi);
+            checkDrillRange();
             if (synth && isDrillActive) synth.triggerAttackRelease(getNoteName(drillTargetMidi), 0.3);
         });
+        checkDrillRange();
 
         function updateDrillLoop() {
             if (!analyser || !audioContext) return;
@@ -505,6 +626,7 @@
                 if (drillNoteSelect.value === 'random') {
                     drillTargetMidi = targetNotesPool[Math.floor(Math.random() * targetNotesPool.length)];
                     drillTargetNote.innerText = getNoteName(drillTargetMidi);
+                    checkDrillRange();
                 }
                 if (synth) synth.triggerAttackRelease(getNoteName(drillTargetMidi), 0.3);
             }
@@ -535,6 +657,168 @@
             drillToggleBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-6 py-2.5 rounded-lg transition shadow";
         }
         drillToggleBtn.addEventListener('click', () => { if (!isDrillActive) startDrill(); else stopDrill(); });
+
+        // Rhythm Game Engine
+        async function startGame() {
+            await Tone.start();
+            try {
+                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') await audioContext.resume();
+                analyser = audioContext.createAnalyser();
+                audioContext.createMediaStreamSource(mediaStream).connect(analyser);
+
+                synth = new Tone.Synth().toDestination();
+                if (pitchGuideToggle.checked) {
+                    guideSynth = new Tone.Synth({ oscillator: { type: 'sine' } }).toDestination();
+                }
+
+                parsedNotes.forEach(n => { n.hit = false; n.missed = false; n.scheduled = false; });
+                score = 0; combo = 0; maxCombo = 0; notesHitCount = 0;
+                scoreVal.innerText = '0'; comboVal.innerText = '0x';
+
+                isPlaying = true;
+                startTime = performance.now();
+                gameOverlay.classList.add('hidden');
+                startBtn.innerText = "Stop Game";
+                startBtn.className = "w-full bg-rose-600 hover:bg-rose-500 text-white font-medium px-4 py-2.5 rounded-lg transition shadow";
+
+                animationId = requestAnimationFrame(gameLoop);
+            } catch (err) {
+                alert("Microphone permission required: " + err.message);
+            }
+        }
+
+        function stopGame() {
+            isPlaying = false;
+            if (animationId) cancelAnimationFrame(animationId);
+            if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+            if (audioContext) audioContext.close();
+            if (synth) { synth.dispose(); synth = null; }
+            if (guideSynth) { guideSynth.dispose(); guideSynth = null; }
+
+            startBtn.innerText = "Start Game";
+            startBtn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-medium px-4 py-2.5 rounded-lg transition shadow";
+            gameOverlay.classList.remove('hidden');
+        }
+
+        startBtn.addEventListener('click', () => { if (!isPlaying) startGame(); else stopGame(); });
+
+        function gameLoop() {
+            if (!isPlaying) return;
+            const now = (performance.now() - startTime) / 1000 * playbackSpeed;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw target line
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, 320);
+            ctx.lineTo(canvas.width, 320);
+            ctx.stroke();
+
+            // Draw target zone glow
+            ctx.fillStyle = 'rgba(6, 182, 212, 0.05)';
+            ctx.fillRect(0, 290, canvas.width, 60);
+
+            // Pitch detection
+            let detectedMidi = null;
+            if (analyser && audioContext) {
+                const buffer = new Float32Array(2048);
+                analyser.getFloatTimeDomainData(buffer);
+                const rawPitch = autoCorrelate(buffer, audioContext.sampleRate);
+                if (rawPitch !== -1 && !isNaN(rawPitch)) {
+                    detectedMidi = noteFromPitch(rawPitch);
+                    livePitch.innerText = rawPitch.toFixed(1) + ' Hz (' + getNoteName(detectedMidi) + ')';
+                    currentDetectedNote = detectedMidi;
+
+                    pitchHistory.push({ x: canvas.width - 20, y: 320 - (detectedMidi - 60) * 12 });
+                    if (pitchHistory.length > 50) pitchHistory.shift();
+                } else {
+                    livePitch.innerText = "-- Hz";
+                    currentDetectedNote = null;
+                }
+            }
+
+            // Render and update notes
+            const hitZoneY = 320;
+            const approachTime = 2.0;
+
+            parsedNotes.forEach(note => {
+                const timeDiff = note.time - now;
+                const y = hitZoneY - (timeDiff / approachTime) * 260;
+
+                const isOutOfRange = (note.midi < userMinMidi || note.midi > userMaxMidi);
+
+                if (!note.hit && !note.missed) {
+                    if (pitchGuideToggle.checked && guideSynth && !note.scheduled && timeDiff <= 0.5 && timeDiff > 0) {
+                        note.scheduled = true;
+                        guideSynth.triggerAttackRelease(note.name, note.duration, Tone.now() + timeDiff);
+                    }
+
+                    if (Math.abs(timeDiff) < 0.25 && detectedMidi !== null && detectedMidi === note.midi) {
+                        note.hit = true;
+                        notesHitCount++;
+                        combo++;
+                        if (combo > maxCombo) maxCombo = combo;
+                        score += 100 * Math.min(5, Math.max(1, Math.floor(combo / 5)));
+                        scoreVal.innerText = score;
+                        comboVal.innerText = combo + 'x';
+                        feedbackText.innerText = isOutOfRange ? `✨ Hit ${note.name} (Outside Range!)` : `🎯 Perfect Hit (${note.name})!`;
+                        feedbackText.className = isOutOfRange ? "font-semibold text-amber-400" : "font-semibold text-emerald-400";
+                    } else if (timeDiff < -0.25) {
+                        note.missed = true;
+                        combo = 0;
+                        comboVal.innerText = '0x';
+                        feedbackText.innerText = `❌ Missed ${note.name}`;
+                        feedbackText.className = "font-semibold text-rose-400";
+                    }
+                }
+
+                if (y > -40 && y < canvas.height + 40) {
+                    const width = 70;
+                    const x = 100 + (note.midi % 24) * 22;
+
+                    ctx.fillStyle = note.hit ? '#10b981' : (note.missed ? '#334155' : (isOutOfRange ? '#f59e0b' : '#06b6d4'));
+                    ctx.strokeStyle = isOutOfRange ? '#ef4444' : '#ffffff';
+                    ctx.lineWidth = isOutOfRange ? 2 : 1;
+                    ctx.beginPath();
+                    ctx.roundRect(x, y - 12, width, 24, 6);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 11px sans-serif';
+                    ctx.fillText(note.name + (isOutOfRange ? ' ⚠️' : ''), x + 8, y + 4);
+                }
+            });
+
+            if (now > songDuration) {
+                stopGame();
+                showSummaryModal();
+                return;
+            }
+
+            animationId = requestAnimationFrame(gameLoop);
+        }
+
+        function showSummaryModal() {
+            const accuracy = totalNotesCount > 0 ? Math.round((notesHitCount / totalNotesCount) * 100) : 0;
+            modalScore.innerText = score;
+            modalAccuracy.innerText = accuracy + '%';
+            let stars = '⭐⭐⭐⭐⭐';
+            if (accuracy < 40) stars = '⭐';
+            else if (accuracy < 60) stars = '⭐⭐';
+            else if (accuracy < 80) stars = '⭐⭐⭐';
+            else if (accuracy < 95) stars = '⭐⭐⭐⭐';
+            document.getElementById('modalStars').innerText = stars;
+            saveHighScore(currentSongName, score);
+            summaryModal.classList.remove('hidden');
+        }
+
+        modalCloseBtn.addEventListener('click', () => {
+            summaryModal.classList.add('hidden');
+        });
 
         // Breath
         let breathStartTime = 0;
