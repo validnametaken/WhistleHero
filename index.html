@@ -599,6 +599,9 @@
             navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
                 mediaStream = stream;
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
                 const source = audioContext.createMediaStreamSource(stream);
                 analyser = audioContext.createAnalyser();
                 analyser.fftSize = 2048;
@@ -669,6 +672,9 @@
             navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
                 mediaStream = stream;
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
                 const source = audioContext.createMediaStreamSource(stream);
                 analyser = audioContext.createAnalyser();
                 analyser.fftSize = 2048;
@@ -727,6 +733,9 @@
             navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
                 mediaStream = stream;
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
                 const source = audioContext.createMediaStreamSource(stream);
                 analyser = audioContext.createAnalyser();
                 analyser.fftSize = 2048;
@@ -962,6 +971,9 @@
             navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
                 mediaStream = stream;
                 audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioContext.state === 'suspended') {
+                    await audioContext.resume();
+                }
                 const source = audioContext.createMediaStreamSource(stream);
                 analyser = audioContext.createAnalyser();
                 analyser.fftSize = 2048;
